@@ -122,6 +122,8 @@ def design():
     for a, t in zip(ax, ("entropy reduction (nats)", "RMSE, log₁₀ D", "90 % interval coverage, log₁₀ D")):
         a.set_xticks(x, ["matched model", "misspecified truth"])
         a.set_title(t)
+        a.grid(axis="x", visible=False)
+    ax[0].set_ylim(0, 7.8)
     ax[2].axhline(0.9, color="#555555", lw=0.8, ls="--")
     ax[0].legend(frameon=False, fontsize=8)
     fig.tight_layout()

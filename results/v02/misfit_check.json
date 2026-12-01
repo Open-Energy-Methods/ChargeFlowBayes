@@ -1,0 +1,55 @@
+{
+  "n": 1000,
+  "statistic": "best-fit chi-square over the 121 x 81 grid, nominal model",
+  "plans": {
+    "fixed_5": {
+      "n_runs": 5,
+      "matched_median": 2.8507931714552486,
+      "threshold_95": 8.812147265775884,
+      "cubic_wall": {
+        "median": 8.270340107912345,
+        "detection_rate": 0.491
+      },
+      "sct_0p7": {
+        "median": 3.0158537450515324,
+        "detection_rate": 0.051
+      }
+    },
+    "long_L>=12m_10": {
+      "n_runs": 10,
+      "matched_median": 7.4876814017510895,
+      "threshold_95": 16.17816186901265,
+      "cubic_wall": {
+        "median": 15.159125993728335,
+        "detection_rate": 0.447
+      },
+      "sct_0p7": {
+        "median": 7.551635121214526,
+        "detection_rate": 0.058
+      }
+    },
+    "all_25": {
+      "n_runs": 25,
+      "matched_median": 22.232510868213538,
+      "threshold_95": 35.26247775248144,
+      "cubic_wall": {
+        "median": 65.96797818714032,
+        "detection_rate": 0.7
+      },
+      "sct_0p7": {
+        "median": 23.666875871577506,
+        "detection_rate": 0.069
+      }
+    }
+  },
+  "adaptive_plans_matched": {
+    "n_trials": 60,
+    "flagged": 3,
+    "rate": 0.05
+  },
+  "adaptive_plans_cubic_wall_truth": {
+    "n_trials": 60,
+    "flagged": 49,
+    "rate": 0.8166666666666667
+  }
+}
