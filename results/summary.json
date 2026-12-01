@@ -1,0 +1,111 @@
+{
+  "matched": {
+    "eig": {
+      "mean_entropy_reduction_nats": 1.938248479576174,
+      "mean_rmse_log10": 0.398165402752393,
+      "mean_squared_rmse_log10": 0.22012809147702253,
+      "pit_ks_p": [
+        0.11535206700237433,
+        0.06744766855750817
+      ]
+    },
+    "fixed": {
+      "mean_entropy_reduction_nats": 1.5545687340367458,
+      "mean_rmse_log10": 0.3991417542229951,
+      "mean_squared_rmse_log10": 0.2171026860258887,
+      "pit_ks_p": [
+        0.18440838331541198,
+        0.15300500578517806
+      ]
+    },
+    "random": {
+      "mean_entropy_reduction_nats": 1.1776557095419804,
+      "mean_rmse_log10": 0.42735356971199784,
+      "mean_squared_rmse_log10": 0.24086886582679182,
+      "pit_ks_p": [
+        0.19038997407474834,
+        0.2619779853256783
+      ]
+    },
+    "eig_vs_fixed": {
+      "mean_paired_entropy_advantage_nats": 0.383679745539429,
+      "bootstrap_95_percent": [
+        0.30681065867943697,
+        0.46476799862612994
+      ],
+      "fraction_positive": 0.9666666666666667
+    },
+    "eig_vs_random": {
+      "mean_paired_entropy_advantage_nats": 0.760592770034194,
+      "bootstrap_95_percent": [
+        0.5832665123719079,
+        0.955513426544061
+      ],
+      "fraction_positive": 0.95
+    }
+  },
+  "misspecified": {
+    "eig": {
+      "mean_entropy_reduction_nats": 1.7976312010205202,
+      "mean_rmse_log10": 0.4040637336908499,
+      "mean_squared_rmse_log10": 0.22331444521265278,
+      "pit_ks_p": [
+        0.19397096825301097,
+        0.8301115771265442
+      ]
+    },
+    "fixed": {
+      "mean_entropy_reduction_nats": 1.3635621465807857,
+      "mean_rmse_log10": 0.4228037791826514,
+      "mean_squared_rmse_log10": 0.23346676637678324,
+      "pit_ks_p": [
+        0.0002639170017714174,
+        0.29368361939781107
+      ]
+    },
+    "random": {
+      "mean_entropy_reduction_nats": 1.1264379467222012,
+      "mean_rmse_log10": 0.4397254928158352,
+      "mean_squared_rmse_log10": 0.24680035201783587,
+      "pit_ks_p": [
+        0.05831490182495647,
+        0.27232559333361717
+      ]
+    },
+    "eig_vs_fixed": {
+      "mean_paired_entropy_advantage_nats": 0.4340690544397349,
+      "bootstrap_95_percent": [
+        0.3390108957264463,
+        0.5359636905612164
+      ],
+      "fraction_positive": 0.95
+    },
+    "eig_vs_random": {
+      "mean_paired_entropy_advantage_nats": 0.6711932542983184,
+      "bootstrap_95_percent": [
+        0.5204470458032238,
+        0.8391023654204619
+      ],
+      "fraction_positive": 0.9333333333333333
+    }
+  },
+  "physics": {
+    "relaxation_s": 159.66568187016395,
+    "synthetic_re_range": [
+      5454.545454545454,
+      21818.181818181816
+    ],
+    "resting_published_wall": 11.32,
+    "computed_wall": 11.38189533246458,
+    "relative_discrepancy": 0.005467785553408211,
+    "tolerance_study": [
+      11.381888804428163,
+      11.381895336312274,
+      11.38189533181914
+    ],
+    "initial_eig_choice": [
+      6.0,
+      30.0
+    ]
+  }
+}
