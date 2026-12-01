@@ -239,3 +239,7 @@ docs/LITERATURE_AUDIT.md
 ## Licence
 
 BSD 3-Clause. Cite via [`CITATION.cff`](CITATION.cff).
+
+### Follow-up: independent theoretical benchmark (development branch)
+
+See [benchmark notes](docs/BENCHMARK.md) and [computed results](results/benchmark/cabaleiro.json). A separate nonlinear diffuse-layer solver approximately reproduces key profile features of the Cabaleiro et al. (2018/2019) Re=4000 theoretical example. The exact current curves, original Abedian–Sonin analytic solution, and experimental validation remain open. The v0.2 linear forward model and inference results are unchanged.

@@ -1,0 +1,23 @@
+# Cabaleiro theoretical benchmark — partial reproduction
+
+## Provenance and scope
+- Cabaleiro, Paillat, Artana & Touchard, ESA 2018, paper E4, pp. 2, 6–10, https://electrostatics.org/wp-content/uploads/2023/08/2018_E4_v2.pdf. Visually inspected equations (2), (8)–(14), figures 5, 6, 10 and 11. The journal follow-up is DOI 10.1109/TIA.2019.2917053 (2019), inspected as HTML text, not typeset PDF. The original source reports theoretical curves, not measured charge profiles.
+- Abedian & Sonin (1982), DOI 10.1017/S0022112082002730: accessible HTML transcription of pp. 199–217, especially pp. 201–203 and 215–216. The small-charge, uniform-conductivity approximation gives the charge-relaxation equation; the wall-current law is Robin in general, becoming fixed equilibrium wall charge at full development or in the fast-exchange approximation. The original uses a different simplified velocity/eddy diffusivity closure. Exact closed-form equation audit is still open; the available PDF URL was inaccessible. This is not a reproduction of their full analytic theory.
+
+## Equations and choices
+At dimensionless radius 1 let q be the dimensionless charge and F = -r dpsi/dr. With equal ion diffusivities the nonlinear diffuse-layer system is
+
+    F' = r q; q' = sqrt(1+q²) F/[r(1+DT/D0)].
+
+Regularity F(0)=0, q'(0)=0; q(1)=11.32 from the 2019 case. The 2018 text also rounds this to 11.3. We solve by regularized shooting with SciPy RK45 and Brent root finding. A potential reference is arbitrary and does not affect the profile. The dimensionless resting case has DT=0. The nonlinear conductivity ratio sqrt(1+q²) is not constant, unlike the v0.2 inference model. The two models are not interchangeable. The weak-charge limit of the nonlinear system recovers the linear steady radial charge-relaxation equation.
+
+Model 1: use the paper's radial fluctuation fit (eq. 7), compare to relaxation speed, and homogenize the affected core while conserving integral r*q dr. The imposed wall charge is unchanged. Assume Blasius Darcy friction, Re=4000 based on bulk diameter, and sigma/sigma_intrinsic=sqrt(1+q²). These are explicit reconstruction choices. Model 2: implement eq. 12 and 14 directly. The transition constant b and boundaries eta1/eta2 are not tabulated; infer a C1 match of the velocity law to the viscous law (upper root), then continuity of the diffusivity. Natural logarithms follow from differentiating eq. 13 to obtain eq. 14. We did not fit any profile values. The reported relaxation parameter 180 gives VR0/u_tau=180/Re^(7/8), and D0/nu=(VR0/u_tau)*Re_tau assuming Debye length=R and VR0=D0/Debye length. This implies D0/nu≈17.9, which is not representative of the high-Schmidt-number mineral-oil study in v0.2. Do not silently substitute mineral-oil properties into this dimensionless example.
+
+## Results and limitations
+See results/benchmark/cabaleiro.json for numerical data, including maximum-step refinement. Visual estimates are approximate reads of the rendered figures, not digitized raw data or uncertainty-qualified observations. Figure 5 gives core boundary about 0.74 and charge about 4.65; computed values 0.74457 and 4.65034. Figure 10 centreline around 4.25; computed 4.23085, conditional on the inferred closures and same example confirmed in the journal text. With centre charge fixed to 3.5 the resting wall is 11.38190, not exactly 11.32 (0.547% discrepancy); with wall fixed the centre is 3.49246. The homogenized model conserves area charge; the continuous model increases mean charge from 6.30584 to 6.64649. RK45 maximum-step sensitivity is below 1e-6 for these outputs. This is ODE step refinement, not a finite-volume mesh convergence study.
+
+Transport ratios are illustrative cross-model calculations with the existing v0.2 mixing-length velocity profile and normalized velocity weights; they are not reproductions of the authors' exact velocity law or figures 6/11. Values 1.1151 and 1.1917 respectively. Figure 6 appears closer to 1.2 for this wall charge at Re=4000, and figure 11 lacks sufficient resolution for a meaningful quantitative comparison. No current-curve pass is declared. A future study must resolve the author-specific velocity/eddy closure matching, digitize the full profiles and transport curves with uncertainty, and obtain experimental data. 
+
+G2 remains PARTIAL/OPEN for v0.2: this independent nonlinear benchmark solver is not used in the existing linear forward tables or inference. No numerical results from v0.2 are changed. This does not constitute experimental validation of either model. CI remote execution could not be verified; local tests pass.
+
+Run `python scripts/run_cabaleiro_benchmark.py` and `python -m pytest -q`.
