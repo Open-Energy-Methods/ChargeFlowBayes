@@ -1,18 +1,13 @@
 name: Joint inverse study
 on:
-  push:
-    branches: [research/joint-inverse]
-    paths: ['.github/workflows/joint-inverse.yml','chargeflow/joint_inverse.py','scripts/joint_inverse_study.py','tests/test_joint_inverse.py']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   study:
-    if: github.repository == 'Open-Energy-Methods/ChargeFlowBayes' && github.ref == 'refs/heads/research/joint-inverse'
+    if: github.repository == 'Open-Energy-Methods/ChargeFlowBayes'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    permissions:
-      contents: write
     env:
       OPENBLAS_NUM_THREADS: '2'
       OMP_NUM_THREADS: '2'
@@ -29,14 +24,3 @@ jobs:
         with:
           name: joint-inverse-results
           path: results/joint_inverse/
-      - name: Record verified study on research branch
-        run: |
-          git fetch origin research/joint-inverse
-          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/joint_inverse/
-          if ! git diff --cached --quiet; then
-            git commit -m "Archive joint Bayesian inverse study and forward tables"
-            git push origin HEAD:refs/heads/research/joint-inverse
-          fi
