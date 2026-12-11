@@ -1,0 +1,20 @@
+# Changelog
+
+## Unreleased — consolidated research update
+
+- Restore and verify 900 robust-design and 2,100 discrepancy-aware campaign records on GitHub.
+- Add model averaging, deterministic expected information gain, independent discrepancy-scale inference and diagnostic experiment selection.
+- Add the partial nonlinear Cabaleiro comparison and the finite-length Abedian–Sonin core approximation.
+- Add passive-scalar Nusselt comparisons and optional scalar-specific turbulent diffusivity; correct the bulk DNS reference transcription.
+- Add numerical audit, pinned reproduction dependencies and a read-only reproduction workflow.
+- Preserve negative findings and physical-validation limitations. This is not a claim of a fully validated transformer-oil model.
+
+The consolidated tree differs from the original local v0.3.0 archive, including the corrected DNS data and regenerated results. A new version tag is not yet published.
+
+## v0.2.0
+
+Radial charge-transport solver, grid-based inference, simulation-based calibration, identifiability and sequential experimental design.
+
+## v0.1.0
+
+Initial reduced-order prototype.

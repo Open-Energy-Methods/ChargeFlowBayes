@@ -1,0 +1,266 @@
+{
+  "status": "manual approximate theoretical curve comparison; no G2 pass",
+  "source": "https://electrostatics.org/wp-content/uploads/2023/08/2018_E4_v2.pdf",
+  "summary": {
+    "fig5_rest": {
+      "n": 5,
+      "rmse": 0.05619775810850722,
+      "within": 5
+    },
+    "fig5_core": {
+      "n": 4,
+      "rmse": 0.01018660701112406,
+      "within": 4
+    },
+    "fig10_rest": {
+      "n": 5,
+      "rmse": 0.03224624310189961,
+      "within": 5
+    },
+    "fig10_eddy": {
+      "n": 5,
+      "rmse": 0.04680187666931467,
+      "within": 5
+    }
+  },
+  "rows": [
+    {
+      "figure": "fig5",
+      "curve": "rest",
+      "axis": [
+        399.0,
+        600.5,
+        194.0,
+        26.4
+      ],
+      "points": [
+        {
+          "x_px": 399,
+          "y_px": 509,
+          "r": 0.0,
+          "read": 3.4659090909090913,
+          "pred": 3.492463690860507,
+          "error": 0.026554599951415625,
+          "reading_envelope": 0.15185228422039124,
+          "within_envelope": true
+        },
+        {
+          "x_px": 447.5,
+          "y_px": 503,
+          "r": 0.25,
+          "read": 3.6931818181818183,
+          "pred": 3.6990254603949455,
+          "error": 0.005843642213127165,
+          "reading_envelope": 0.16969330454646117,
+          "within_envelope": true
+        },
+        {
+          "x_px": 496,
+          "y_px": 481,
+          "r": 0.5,
+          "read": 4.526515151515151,
+          "pred": 4.435634196614097,
+          "error": -0.09088095490105452,
+          "reading_envelope": 0.19848711737562855,
+          "within_envelope": true
+        },
+        {
+          "x_px": 544.5,
+          "y_px": 438,
+          "r": 0.75,
+          "read": 6.15530303030303,
+          "pred": 6.237043564055052,
+          "error": 0.08174053375202206,
+          "reading_envelope": 0.26799374588935276,
+          "within_envelope": true
+        },
+        {
+          "x_px": 573.6,
+          "y_px": 375,
+          "r": 0.9000000000000001,
+          "read": 8.541666666666668,
+          "pred": 8.552191985066779,
+          "error": 0.010525318400111061,
+          "reading_envelope": 0.37583421384231663,
+          "within_envelope": true
+        }
+      ]
+    },
+    {
+      "figure": "fig5",
+      "curve": "core",
+      "axis": [
+        399.0,
+        600.5,
+        194.0,
+        26.4
+      ],
+      "points": [
+        {
+          "x_px": 399,
+          "y_px": 478,
+          "r": 0.0,
+          "read": 4.640151515151516,
+          "pred": 4.65033812216264,
+          "error": 0.01018660701112406,
+          "reading_envelope": 0.15151515151515152,
+          "within_envelope": true
+        },
+        {
+          "x_px": 447.5,
+          "y_px": 478,
+          "r": 0.25,
+          "read": 4.640151515151516,
+          "pred": 4.65033812216264,
+          "error": 0.01018660701112406,
+          "reading_envelope": 0.15151515151515152,
+          "within_envelope": true
+        },
+        {
+          "x_px": 496,
+          "y_px": 478,
+          "r": 0.5,
+          "read": 4.640151515151516,
+          "pred": 4.65033812216264,
+          "error": 0.01018660701112406,
+          "reading_envelope": 0.15151515151515152,
+          "within_envelope": true
+        },
+        {
+          "x_px": 525,
+          "y_px": 478,
+          "r": 0.6494845360824743,
+          "read": 4.640151515151516,
+          "pred": 4.65033812216264,
+          "error": 0.01018660701112406,
+          "reading_envelope": 0.15151515151515152,
+          "within_envelope": true
+        }
+      ]
+    },
+    {
+      "figure": "fig10",
+      "curve": "rest",
+      "axis": [
+        396.0,
+        498.5,
+        208.0,
+        28.25
+      ],
+      "points": [
+        {
+          "x_px": 396,
+          "y_px": 400,
+          "r": 0.0,
+          "read": 3.4867256637168142,
+          "pred": 3.492463690860507,
+          "error": 0.005738027143692648,
+          "reading_envelope": 0.14188619450956863,
+          "within_envelope": true
+        },
+        {
+          "x_px": 448,
+          "y_px": 393,
+          "r": 0.25,
+          "read": 3.734513274336283,
+          "pred": 3.6990254603949455,
+          "error": -0.03548781394133771,
+          "reading_envelope": 0.15852040610030893,
+          "within_envelope": true
+        },
+        {
+          "x_px": 500,
+          "y_px": 372,
+          "r": 0.5,
+          "read": 4.477876106194691,
+          "pred": 4.435634196614097,
+          "error": -0.042241909580593706,
+          "reading_envelope": 0.18535036807014005,
+          "within_envelope": true
+        },
+        {
+          "x_px": 552,
+          "y_px": 323,
+          "r": 0.75,
+          "read": 6.212389380530974,
+          "pred": 6.237043564055052,
+          "error": 0.024654183524078555,
+          "reading_envelope": 0.2500805585962691,
+          "within_envelope": true
+        },
+        {
+          "x_px": 583.2,
+          "y_px": 258,
+          "r": 0.9000000000000002,
+          "read": 8.513274336283185,
+          "pred": 8.55219198506678,
+          "error": 0.03891764878359538,
+          "reading_envelope": 0.3504584393405741,
+          "within_envelope": true
+        }
+      ]
+    },
+    {
+      "figure": "fig10",
+      "curve": "eddy",
+      "axis": [
+        396.0,
+        498.5,
+        208.0,
+        28.25
+      ],
+      "points": [
+        {
+          "x_px": 396,
+          "y_px": 378,
+          "r": 0.0,
+          "read": 4.265486725663717,
+          "pred": 4.230853641303224,
+          "error": -0.03463308436049317,
+          "reading_envelope": 0.1418747414727093,
+          "within_envelope": true
+        },
+        {
+          "x_px": 448,
+          "y_px": 373,
+          "r": 0.25,
+          "read": 4.442477876106195,
+          "pred": 4.425698734686936,
+          "error": -0.01677914141925907,
+          "reading_envelope": 0.15726070465913344,
+          "within_envelope": true
+        },
+        {
+          "x_px": 500,
+          "y_px": 355,
+          "r": 0.5,
+          "read": 5.079646017699115,
+          "pred": 5.076558058055602,
+          "error": -0.003087959643513827,
+          "reading_envelope": 0.17870117232288485,
+          "within_envelope": true
+        },
+        {
+          "x_px": 552,
+          "y_px": 315,
+          "r": 0.75,
+          "read": 6.495575221238938,
+          "pred": 6.5404874370191335,
+          "error": 0.04491221578019555,
+          "reading_envelope": 0.2279847286203498,
+          "within_envelope": true
+        },
+        {
+          "x_px": 583.2,
+          "y_px": 257,
+          "r": 0.9000000000000002,
+          "read": 8.548672566371682,
+          "pred": 8.462391365877522,
+          "error": -0.08628120049415955,
+          "reading_envelope": 0.3416952047757176,
+          "within_envelope": true
+        }
+      ]
+    }
+  ]
+}
