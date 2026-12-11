@@ -1,0 +1,26 @@
+name: High Schmidt transfer study
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    if: github.repository == 'Open-Energy-Methods/ChargeFlowBayes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-reproduction.txt
+      - run: python -m pytest -q
+      - run: python scripts/high_schmidt_study.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: high-schmidt-results
+          path: results/high_schmidt/

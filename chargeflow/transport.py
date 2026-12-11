@@ -33,9 +33,11 @@ class ChargeModel:
     damping_power : 2 (van Driest, default) or 1 (cubic near-wall stress test)
     n : number of radial nodes; y1p : first node from the wall in wall units
     scalar_closure : optional exploratory passive-scalar closure; default unchanged
+    eddy_function : optional callable (y_plus, R_plus) returning D_t/nu at faces.
+        The callable owns all turbulent scaling, including any Schmidt factor.
     """
 
-    def __init__(self, fluid, R, U, Sct=1.0, damping_power=2.0, n=400, y1p=None, laminar_K=None, scalar_closure=None):
+    def __init__(self, fluid, R, U, Sct=1.0, damping_power=2.0, n=400, y1p=None, laminar_K=None, scalar_closure=None, eddy_function=None):
         self.fluid, self.R, self.U, self.Sct = fluid, R, U, Sct
         self.flow = PipeFlow(U, R, fluid.nu)
         Rp = self.flow.Rp
@@ -46,7 +48,14 @@ class ChargeModel:
         self.yp = y
         self.rp = Rp - y                              # radius, descending (wall first)
         ym = 0.5 * (y[1:] + y[:-1])
-        if scalar_closure is not None:
+        if eddy_function is not None:
+            if scalar_closure is not None or laminar_K is not None:
+                raise ValueError('eddy_function is mutually exclusive with scalar_closure and laminar_K')
+            dt = np.asarray(eddy_function(ym, Rp), dtype=float)
+            if dt.shape != ym.shape or not np.isfinite(dt).all() or np.any(dt < 0):
+                raise ValueError('eddy_function must return finite nonnegative face diffusivity')
+            self.Kf = 1.0 / fluid.Sc + dt
+        elif scalar_closure is not None:
             if laminar_K is not None:
                 raise ValueError("Choose scalar_closure or laminar_K, not both")
             from .scalar_closure import scalar_eddy_plus
