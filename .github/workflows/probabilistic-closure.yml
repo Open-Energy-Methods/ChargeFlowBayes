@@ -1,18 +1,13 @@
 name: Probabilistic closure study
 on:
-  push:
-    branches: [research/probabilistic-closure]
-    paths: ['.github/workflows/probabilistic-closure.yml','chargeflow/probabilistic_closure.py','scripts/probabilistic_closure_study.py','tests/test_probabilistic_closure.py']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   study:
-    if: github.repository == 'Open-Energy-Methods/ChargeFlowBayes' && github.ref == 'refs/heads/research/probabilistic-closure'
+    if: github.repository == 'Open-Energy-Methods/ChargeFlowBayes'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: write
     env:
       OPENBLAS_NUM_THREADS: '2'
       OMP_NUM_THREADS: '2'
@@ -30,14 +25,3 @@ jobs:
         with:
           name: probabilistic-closure-results
           path: results/probabilistic_closure/
-      - name: Record verified study on research branch
-        run: |
-          git fetch origin research/probabilistic-closure
-          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/probabilistic_closure/
-          if ! git diff --cached --quiet; then
-            git commit -m "Archive whole-case probabilistic closure cross-validation"
-            git push origin HEAD:refs/heads/research/probabilistic-closure
-          fi
