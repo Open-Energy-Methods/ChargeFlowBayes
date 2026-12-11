@@ -39,6 +39,16 @@ The new [radial DNS study](docs/RADIAL_DNS.md) reconstructs signed apparent scal
 
 [Case-by-case results](results/dns_profiles/summary.json) · [Closure error plot](results/dns_profiles/closure_error.png) · [Raw source provenance](data/dns/README_profiles.md)
 
+### Probabilistic radial closure learning
+
+A physics-constrained Gaussian process learns a log-diffusivity correction to the cubic scalar baseline. In 17 leave-one-entire-case-out folds, the baseline GP reduces mean radial log10 RMSE from 0.1451 (nominal closure) to 0.0480 and near-wall RMSE from 0.3679 (scalar-specific cubic) to 0.0649. The baseline prior gives 99.5% mean radial coverage for nominal 90% pointwise intervals; a narrower sensitivity prior gives 94.1%. This is descriptive cross-validation of correlated profiles, not independent experimental calibration.
+
+![Held-out DNS profiles and GP uncertainty](results/probabilistic_closure/heldout_profiles.png)
+
+Blocked validation is less favourable: withholding every UIH case increases GP radial RMSE to 0.2780 versus 0.1635 for the nominal closure, with 81.8% near-wall coverage. High-Schmidt-number queries outside training parameter bounds are rejected by default. No electrical prediction is claimed.
+
+[Methods and limitations](docs/PROBABILISTIC_CLOSURE.md) · [75 held-out evaluations](results/probabilistic_closure/study.json) · [Coverage by case](results/probabilistic_closure/coverage.png)
+
 ## Physical model
 
 The radial forward model solves the mean charge balance with axial advection, radial molecular and turbulent diffusion and electrical relaxation. A wall-clustered finite-volume scheme and implicit axial marching enforce fixed wall charge, axis symmetry and a neutral inlet.
@@ -61,6 +71,10 @@ Fast physical and scalar checks:
     python scripts/audit_source_profiles.py
     python scripts/scalar_closure_study.py
     python scripts/dns_profile_study.py
+
+Whole-case probabilistic closure cross-validation (archived thermal DNS, no network required):
+
+    python scripts/probabilistic_closure_study.py
 
 Full synthetic studies and release audit (substantial computation):
 
@@ -90,7 +104,7 @@ Key implementation modules: chargeflow/transport.py, chargeflow/bayes.py, charge
 
 ## Limitations and future work
 
-The reduced-order charge equation uses a prescribed wall charge, constant electrical conductivity and an eddy-diffusivity approximation. Full turbulent current-curve reproduction and experimental validation are outstanding. Scalar DNS is thermal, not electrical; the reference Prandtl numbers stop at 16, far below the synthetic oil Schmidt number of about 3.93 million. Correlated structural discrepancy, probabilistic radial closure learning, cost-aware design and abstention policies remain future work.
+The reduced-order charge equation uses a prescribed wall charge, constant electrical conductivity and an eddy-diffusivity approximation. Full turbulent current-curve reproduction and experimental validation are outstanding. Scalar DNS is thermal, not electrical; the reference Prandtl numbers stop at 16, far below the synthetic oil Schmidt number of about 3.93 million. Correlated structural discrepancy in charge observations, physically justified high-Schmidt-number transfer, propagation of coherent closure functions through the charge solver, cost-aware design and abstention policies remain future work.
 
 Finite-grid inference is used; no NUTS or HMC implementation is claimed. Numerical refinement of selected design histories is not a full adaptive-policy convergence guarantee. Negative results, including the absence of general adaptive superiority and undercoverage under model misspecification, are retained.
 
