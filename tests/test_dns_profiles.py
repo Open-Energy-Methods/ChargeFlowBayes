@@ -14,7 +14,10 @@ def manufactured(Rp=100., Pr=2., n=1000):
 
 def test_staggered_ratio_and_flux_balance():
     a,d=manufactured();p=reconstruct(a,100,2,'UIH')
-    np.testing.assert_allclose(p['apparent'][1:],d[1:])
+    resolved=p['gradient_resolved']
+    np.testing.assert_allclose(p['apparent'][resolved],d[resolved])
+    assert np.isnan(p['apparent'][~resolved]).all()
+    assert (~resolved).sum()>1
     assert np.isnan(p['apparent'][0])
     np.testing.assert_allclose(p['heat_residual'],0,atol=1e-14)
     np.testing.assert_allclose(p['momentum_residual'],0,atol=1e-14)

@@ -2,7 +2,7 @@ name: Radial DNS acquisition
 on:
   push:
     branches: [research/radial-dns]
-    paths: ['.github/workflows/dns-profiles.yml']
+    paths: ['.github/workflows/dns-profiles.yml', 'chargeflow/dns_profiles.py', 'tests/test_dns_profiles.py', 'scripts/dns_profile_study.py', 'data/dns/profile_manifest.csv']
   workflow_dispatch:
 permissions:
   contents: read
