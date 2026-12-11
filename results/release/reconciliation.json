@@ -1,0 +1,785 @@
+{
+  "source_commit": "31a66aa0f437d538fbacb6cb08f2511830c0ad46",
+  "scope": "regenerated records; not an import of the historical Git objects",
+  "rmse_tolerance": 5e-06,
+  "coverage_counts_exact": true,
+  "checks": [
+    {
+      "study": "robust",
+      "scenario": "nominal",
+      "strategy": "joint_adaptive",
+      "max_rmse_difference": 3.697728317986204e-09,
+      "coverage_counts": [
+        52,
+        50
+      ],
+      "expected_coverage_counts": [
+        52,
+        50
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "nominal",
+      "strategy": "bma_optimized_fixed",
+      "max_rmse_difference": 4.4181593106262795e-09,
+      "coverage_counts": [
+        54,
+        54
+      ],
+      "expected_coverage_counts": [
+        54,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "nominal",
+      "strategy": "bma_legacy_fixed",
+      "max_rmse_difference": 4.62050786520507e-10,
+      "coverage_counts": [
+        53,
+        52
+      ],
+      "expected_coverage_counts": [
+        53,
+        52
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "nominal",
+      "strategy": "bma_random",
+      "max_rmse_difference": 3.227248634996016e-09,
+      "coverage_counts": [
+        54,
+        51
+      ],
+      "expected_coverage_counts": [
+        54,
+        51
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "nominal",
+      "strategy": "nominal_same_adaptive",
+      "max_rmse_difference": 9.13167264027237e-10,
+      "coverage_counts": [
+        52,
+        51
+      ],
+      "expected_coverage_counts": [
+        52,
+        51
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "cubic_wall",
+      "strategy": "joint_adaptive",
+      "max_rmse_difference": 1.071479682757115e-09,
+      "coverage_counts": [
+        52,
+        54
+      ],
+      "expected_coverage_counts": [
+        52,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "cubic_wall",
+      "strategy": "bma_optimized_fixed",
+      "max_rmse_difference": 4.700278666280866e-09,
+      "coverage_counts": [
+        53,
+        54
+      ],
+      "expected_coverage_counts": [
+        53,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "cubic_wall",
+      "strategy": "bma_legacy_fixed",
+      "max_rmse_difference": 4.661849961618003e-09,
+      "coverage_counts": [
+        50,
+        54
+      ],
+      "expected_coverage_counts": [
+        50,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "cubic_wall",
+      "strategy": "bma_random",
+      "max_rmse_difference": 3.1216291218605363e-09,
+      "coverage_counts": [
+        50,
+        54
+      ],
+      "expected_coverage_counts": [
+        50,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "cubic_wall",
+      "strategy": "nominal_same_adaptive",
+      "max_rmse_difference": 4.333559844305057e-09,
+      "coverage_counts": [
+        10,
+        6
+      ],
+      "expected_coverage_counts": [
+        10,
+        6
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "sct_0p7",
+      "strategy": "joint_adaptive",
+      "max_rmse_difference": 4.294778643831876e-09,
+      "coverage_counts": [
+        46,
+        40
+      ],
+      "expected_coverage_counts": [
+        46,
+        40
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "sct_0p7",
+      "strategy": "bma_optimized_fixed",
+      "max_rmse_difference": 3.869094378217142e-09,
+      "coverage_counts": [
+        53,
+        47
+      ],
+      "expected_coverage_counts": [
+        53,
+        47
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "sct_0p7",
+      "strategy": "bma_legacy_fixed",
+      "max_rmse_difference": 3.827601569028616e-09,
+      "coverage_counts": [
+        55,
+        51
+      ],
+      "expected_coverage_counts": [
+        55,
+        51
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "sct_0p7",
+      "strategy": "bma_random",
+      "max_rmse_difference": 2.927672104746648e-09,
+      "coverage_counts": [
+        54,
+        49
+      ],
+      "expected_coverage_counts": [
+        54,
+        49
+      ],
+      "passed": true
+    },
+    {
+      "study": "robust",
+      "scenario": "sct_0p7",
+      "strategy": "nominal_same_adaptive",
+      "max_rmse_difference": 1.941252714132702e-09,
+      "coverage_counts": [
+        44,
+        42
+      ],
+      "expected_coverage_counts": [
+        44,
+        42
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "nominal",
+      "strategy": "bma_adaptive",
+      "max_rmse_difference": 4.6632482875175185e-09,
+      "coverage_counts": [
+        55,
+        52
+      ],
+      "expected_coverage_counts": [
+        55,
+        52
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "nominal",
+      "strategy": "bma_same_diagnostic",
+      "max_rmse_difference": 4.63556101837348e-09,
+      "coverage_counts": [
+        55,
+        52
+      ],
+      "expected_coverage_counts": [
+        55,
+        52
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "nominal",
+      "strategy": "bma_fixed",
+      "max_rmse_difference": 4.943712994531779e-09,
+      "coverage_counts": [
+        54,
+        53
+      ],
+      "expected_coverage_counts": [
+        54,
+        53
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "nominal",
+      "strategy": "discrepancy_same_bma",
+      "max_rmse_difference": 1.5700991062850278e-09,
+      "coverage_counts": [
+        56,
+        53
+      ],
+      "expected_coverage_counts": [
+        56,
+        53
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "nominal",
+      "strategy": "discrepancy_adaptive",
+      "max_rmse_difference": 3.6140460346612002e-09,
+      "coverage_counts": [
+        57,
+        54
+      ],
+      "expected_coverage_counts": [
+        57,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "nominal",
+      "strategy": "discrepancy_diagnostic",
+      "max_rmse_difference": 3.2994604826086515e-09,
+      "coverage_counts": [
+        57,
+        54
+      ],
+      "expected_coverage_counts": [
+        57,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "nominal",
+      "strategy": "discrepancy_fixed",
+      "max_rmse_difference": 4.288592592160967e-09,
+      "coverage_counts": [
+        54,
+        54
+      ],
+      "expected_coverage_counts": [
+        54,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "cubic_wall",
+      "strategy": "bma_adaptive",
+      "max_rmse_difference": 2.6473706005170072e-09,
+      "coverage_counts": [
+        52,
+        54
+      ],
+      "expected_coverage_counts": [
+        52,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "cubic_wall",
+      "strategy": "bma_same_diagnostic",
+      "max_rmse_difference": 4.569451317326667e-09,
+      "coverage_counts": [
+        53,
+        54
+      ],
+      "expected_coverage_counts": [
+        53,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "cubic_wall",
+      "strategy": "bma_fixed",
+      "max_rmse_difference": 4.257722729938962e-09,
+      "coverage_counts": [
+        52,
+        53
+      ],
+      "expected_coverage_counts": [
+        52,
+        53
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "cubic_wall",
+      "strategy": "discrepancy_same_bma",
+      "max_rmse_difference": 3.719140495572759e-09,
+      "coverage_counts": [
+        53,
+        54
+      ],
+      "expected_coverage_counts": [
+        53,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "cubic_wall",
+      "strategy": "discrepancy_adaptive",
+      "max_rmse_difference": 4.8101480021323084e-09,
+      "coverage_counts": [
+        54,
+        54
+      ],
+      "expected_coverage_counts": [
+        54,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "cubic_wall",
+      "strategy": "discrepancy_diagnostic",
+      "max_rmse_difference": 4.378436169183431e-09,
+      "coverage_counts": [
+        54,
+        54
+      ],
+      "expected_coverage_counts": [
+        54,
+        54
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "cubic_wall",
+      "strategy": "discrepancy_fixed",
+      "max_rmse_difference": 3.909518486722163e-09,
+      "coverage_counts": [
+        52,
+        53
+      ],
+      "expected_coverage_counts": [
+        52,
+        53
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "sct_0p7",
+      "strategy": "bma_adaptive",
+      "max_rmse_difference": 2.769111218103859e-09,
+      "coverage_counts": [
+        51,
+        46
+      ],
+      "expected_coverage_counts": [
+        51,
+        46
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "sct_0p7",
+      "strategy": "bma_same_diagnostic",
+      "max_rmse_difference": 4.481999715810758e-09,
+      "coverage_counts": [
+        49,
+        48
+      ],
+      "expected_coverage_counts": [
+        49,
+        48
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "sct_0p7",
+      "strategy": "bma_fixed",
+      "max_rmse_difference": 3.883540766747018e-09,
+      "coverage_counts": [
+        53,
+        51
+      ],
+      "expected_coverage_counts": [
+        53,
+        51
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "sct_0p7",
+      "strategy": "discrepancy_same_bma",
+      "max_rmse_difference": 4.123946628631359e-09,
+      "coverage_counts": [
+        53,
+        51
+      ],
+      "expected_coverage_counts": [
+        53,
+        51
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "sct_0p7",
+      "strategy": "discrepancy_adaptive",
+      "max_rmse_difference": 4.119602048380244e-09,
+      "coverage_counts": [
+        52,
+        50
+      ],
+      "expected_coverage_counts": [
+        52,
+        50
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "sct_0p7",
+      "strategy": "discrepancy_diagnostic",
+      "max_rmse_difference": 3.7114384343617246e-09,
+      "coverage_counts": [
+        52,
+        50
+      ],
+      "expected_coverage_counts": [
+        52,
+        50
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "sct_0p7",
+      "strategy": "discrepancy_fixed",
+      "max_rmse_difference": 4.61507332349953e-09,
+      "coverage_counts": [
+        55,
+        53
+      ],
+      "expected_coverage_counts": [
+        55,
+        53
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "structured_bias",
+      "strategy": "bma_adaptive",
+      "max_rmse_difference": 3.0348853430339773e-09,
+      "coverage_counts": [
+        18,
+        19
+      ],
+      "expected_coverage_counts": [
+        18,
+        19
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "structured_bias",
+      "strategy": "bma_same_diagnostic",
+      "max_rmse_difference": 1.6155611293200423e-09,
+      "coverage_counts": [
+        22,
+        19
+      ],
+      "expected_coverage_counts": [
+        22,
+        19
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "structured_bias",
+      "strategy": "bma_fixed",
+      "max_rmse_difference": 4.696925404168439e-09,
+      "coverage_counts": [
+        14,
+        16
+      ],
+      "expected_coverage_counts": [
+        14,
+        16
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "structured_bias",
+      "strategy": "discrepancy_same_bma",
+      "max_rmse_difference": 3.624209876651463e-09,
+      "coverage_counts": [
+        32,
+        35
+      ],
+      "expected_coverage_counts": [
+        32,
+        35
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "structured_bias",
+      "strategy": "discrepancy_adaptive",
+      "max_rmse_difference": 4.021456778691146e-09,
+      "coverage_counts": [
+        34,
+        36
+      ],
+      "expected_coverage_counts": [
+        34,
+        36
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "structured_bias",
+      "strategy": "discrepancy_diagnostic",
+      "max_rmse_difference": 2.1510397352209054e-09,
+      "coverage_counts": [
+        38,
+        37
+      ],
+      "expected_coverage_counts": [
+        38,
+        37
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "structured_bias",
+      "strategy": "discrepancy_fixed",
+      "max_rmse_difference": 4.797737374051536e-09,
+      "coverage_counts": [
+        23,
+        28
+      ],
+      "expected_coverage_counts": [
+        23,
+        28
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "extra_scatter",
+      "strategy": "bma_adaptive",
+      "max_rmse_difference": 3.7861933588345664e-09,
+      "coverage_counts": [
+        35,
+        32
+      ],
+      "expected_coverage_counts": [
+        35,
+        32
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "extra_scatter",
+      "strategy": "bma_same_diagnostic",
+      "max_rmse_difference": 1.6805571378952777e-09,
+      "coverage_counts": [
+        35,
+        34
+      ],
+      "expected_coverage_counts": [
+        35,
+        34
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "extra_scatter",
+      "strategy": "bma_fixed",
+      "max_rmse_difference": 2.411238264610205e-09,
+      "coverage_counts": [
+        36,
+        37
+      ],
+      "expected_coverage_counts": [
+        36,
+        37
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "extra_scatter",
+      "strategy": "discrepancy_same_bma",
+      "max_rmse_difference": 3.702286310858227e-09,
+      "coverage_counts": [
+        50,
+        47
+      ],
+      "expected_coverage_counts": [
+        50,
+        47
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "extra_scatter",
+      "strategy": "discrepancy_adaptive",
+      "max_rmse_difference": 4.733481551166818e-09,
+      "coverage_counts": [
+        51,
+        48
+      ],
+      "expected_coverage_counts": [
+        51,
+        48
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "extra_scatter",
+      "strategy": "discrepancy_diagnostic",
+      "max_rmse_difference": 3.940730297635753e-09,
+      "coverage_counts": [
+        52,
+        47
+      ],
+      "expected_coverage_counts": [
+        52,
+        47
+      ],
+      "passed": true
+    },
+    {
+      "study": "discrepancy",
+      "scenario": "extra_scatter",
+      "strategy": "discrepancy_fixed",
+      "max_rmse_difference": 3.99132399353519e-09,
+      "coverage_counts": [
+        49,
+        47
+      ],
+      "expected_coverage_counts": [
+        49,
+        47
+      ],
+      "passed": true
+    }
+  ],
+  "passed_groups": 50,
+  "scalar_pass": true,
+  "dns_pass": true,
+  "record_pass": true,
+  "hashes": {
+    "results/robust_design/study.json": {
+      "original_sha256": "23b52043602d1a8a792806569ade45a40ce39e2659545e7214f94918f1462b43",
+      "regenerated_sha256": "23b52043602d1a8a792806569ade45a40ce39e2659545e7214f94918f1462b43",
+      "byte_identical": true
+    },
+    "results/discrepancy/study.json": {
+      "original_sha256": "06ccee96b538ccce70e79745a9f328e7faffb86946bf47332caf2f71ead4d3d5",
+      "regenerated_sha256": "b115a428e3ef95213078866cbab30c8eb072ba0dcb99f3a106b472fe1c2c708e",
+      "byte_identical": false
+    },
+    "results/scalar_closure/study.json": {
+      "original_sha256": "4794c2705fa4231eaa63152fb13f426dda9550979ffc243489f84bb57691cc53",
+      "regenerated_sha256": "4794c2705fa4231eaa63152fb13f426dda9550979ffc243489f84bb57691cc53",
+      "byte_identical": true
+    },
+    "results/release/audit.json": {
+      "original_sha256": "c22de8e36c30f0b5a8b12541f6c992913f3c8062911cd7e82605085464b1ffbd",
+      "regenerated_sha256": "f5adace01ac9049ae34c33d780a95335a8537a4d15eae1e3bb47498c33e42d5a",
+      "byte_identical": false
+    }
+  },
+  "passed": true
+}

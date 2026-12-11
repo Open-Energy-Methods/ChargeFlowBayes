@@ -1,0 +1,544 @@
+{
+  "rows": [
+    {
+      "case": "UIH00625",
+      "Re_b": "44001",
+      "Re_tau": "1130.69",
+      "Pr": "0.00625",
+      "forcing": "UIH",
+      "Nu": "8.023",
+      "source_folder": "stat/RETAU1140_Pr0.00625/",
+      "predictions": {
+        "nominal": 9.583539637765345,
+        "cubic": 9.627345407995726,
+        "scalar_cubic": 10.705001544680469
+      },
+      "error_pct": {
+        "nominal": 19.450824352054653,
+        "cubic": 19.99682672311762,
+        "scalar_cubic": 33.42891118883795
+      },
+      "max_refine_rel": 1.606264787845646e-08
+    },
+    {
+      "case": "UIH0125",
+      "Re_b": "44001",
+      "Re_tau": "1129.89",
+      "Pr": "0.0125",
+      "forcing": "UIH",
+      "Nu": "9.414",
+      "source_folder": "stat/RETAU1140_Pr0.0125/",
+      "predictions": {
+        "nominal": 11.541488780231832,
+        "cubic": 11.65133280735673,
+        "scalar_cubic": 13.367368133962318
+      },
+      "error_pct": {
+        "nominal": 22.59920097973054,
+        "cubic": 23.766016649211075,
+        "scalar_cubic": 41.9945627147049
+      },
+      "max_refine_rel": 9.996290462055413e-09
+    },
+    {
+      "case": "UIH025",
+      "Re_b": "44001",
+      "Re_tau": "1130.53",
+      "Pr": "0.025",
+      "forcing": "UIH",
+      "Nu": "12.57",
+      "source_folder": "stat/RETAU1140_Pr0.025/",
+      "predictions": {
+        "nominal": 14.98643119037095,
+        "cubic": 15.279040423969494,
+        "scalar_cubic": 17.804094960267932
+      },
+      "error_pct": {
+        "nominal": 19.223796263889813,
+        "cubic": 21.551634240011897,
+        "scalar_cubic": 41.63957804509095
+      },
+      "max_refine_rel": 1.0299711306060999e-08
+    },
+    {
+      "case": "UIH0625",
+      "Re_b": "44001",
+      "Re_tau": "1130.69",
+      "Pr": "0.0625",
+      "forcing": "UIH",
+      "Nu": "20.78",
+      "source_folder": "stat/RETAU1140_Pr0.0625/",
+      "predictions": {
+        "nominal": 23.37533321053759,
+        "cubic": 24.476393705799584,
+        "scalar_cubic": 28.005944132580417
+      },
+      "error_pct": {
+        "nominal": 12.489572716735275,
+        "cubic": 17.7882276506236,
+        "scalar_cubic": 34.77355212983839
+      },
+      "max_refine_rel": 3.05027609837083e-08
+    },
+    {
+      "case": "UIH125",
+      "Re_b": "44001",
+      "Re_tau": "1131.92",
+      "Pr": "0.125",
+      "forcing": "UIH",
+      "Nu": "34.27",
+      "source_folder": "stat/RETAU1140_Pr0.125/",
+      "predictions": {
+        "nominal": 34.395241821711124,
+        "cubic": 37.29877685031645,
+        "scalar_cubic": 40.72947867219364
+      },
+      "error_pct": {
+        "nominal": 0.3654561473916518,
+        "cubic": 8.837983222399902,
+        "scalar_cubic": 18.84878515376025
+      },
+      "max_refine_rel": 5.0753772740108616e-08
+    },
+    {
+      "case": "UIH25",
+      "Re_b": "44001",
+      "Re_tau": "1132.6",
+      "Pr": "0.25",
+      "forcing": "UIH",
+      "Nu": "55.58",
+      "source_folder": "stat/RETAU1140_Pr0.25/",
+      "predictions": {
+        "nominal": 51.514870060286526,
+        "cubic": 58.694746506369704,
+        "scalar_cubic": 59.588863247004255
+      },
+      "error_pct": {
+        "nominal": -7.3140157245654365,
+        "cubic": 5.6040779171819155,
+        "scalar_cubic": 7.212780221310289
+      },
+      "max_refine_rel": 7.61878615751499e-08
+    },
+    {
+      "case": "UIH5",
+      "Re_b": "44001",
+      "Re_tau": "1132.23",
+      "Pr": "0.5",
+      "forcing": "UIH",
+      "Nu": "81.77",
+      "source_folder": "stat/RETAU1140_Pr0.5/",
+      "predictions": {
+        "nominal": 77.04533490384468,
+        "cubic": 93.39968254120804,
+        "scalar_cubic": 86.46034651920353
+      },
+      "error_pct": {
+        "nominal": -5.777993269114978,
+        "cubic": 14.2224318713563,
+        "scalar_cubic": 5.7360236262731235
+      },
+      "max_refine_rel": 1.0747752354767215e-07
+    },
+    {
+      "case": "UIH1",
+      "Re_b": "44001",
+      "Re_tau": "1131.82",
+      "Pr": "1",
+      "forcing": "UIH",
+      "Nu": "119.9",
+      "source_folder": "stat/RETAU1140_Pr1/",
+      "predictions": {
+        "nominal": 113.50271577253996,
+        "cubic": 147.58612429886082,
+        "scalar_cubic": 123.46034576327328
+      },
+      "error_pct": {
+        "nominal": -5.335516453261091,
+        "cubic": 23.09101275968375,
+        "scalar_cubic": 2.969429327167039
+      },
+      "max_refine_rel": 1.4516075608206336e-07
+    },
+    {
+      "case": "UIH2",
+      "Re_b": "44000",
+      "Re_tau": "1132.5",
+      "Pr": "2",
+      "forcing": "UIH",
+      "Nu": "168.0",
+      "source_folder": "stat/RETAU1140_Pr2/",
+      "predictions": {
+        "nominal": 163.20335010718392,
+        "cubic": 228.2478325498388,
+        "scalar_cubic": 173.03890521762042
+      },
+      "error_pct": {
+        "nominal": -2.8551487457238567,
+        "cubic": 35.861805089189744,
+        "scalar_cubic": 2.999348343821673
+      },
+      "max_refine_rel": 2.0766685571160792e-07
+    },
+    {
+      "case": "UIH4",
+      "Re_b": "43999",
+      "Re_tau": "1132.69",
+      "Pr": "4",
+      "forcing": "UIH",
+      "Nu": "233.3",
+      "source_folder": "stat/RETAU1140_Pr4/",
+      "predictions": {
+        "nominal": 227.42005610202582,
+        "cubic": 341.63372910542944,
+        "scalar_cubic": 237.71184265275514
+      },
+      "error_pct": {
+        "nominal": -2.5203360042752587,
+        "cubic": 46.43537467013692,
+        "scalar_cubic": 1.8910598597321693
+      },
+      "max_refine_rel": 2.870380231279057e-07
+    },
+    {
+      "case": "UIH16",
+      "Re_b": "44000",
+      "Re_tau": "1137.6",
+      "Pr": "16",
+      "forcing": "UIH",
+      "Nu": "421.2",
+      "source_folder": "stat/RETAU1140_Pr16/",
+      "predictions": {
+        "nominal": 402.7992374359256,
+        "cubic": 690.8494204432561,
+        "scalar_cubic": 428.01546732915034
+      },
+      "error_pct": {
+        "nominal": -4.368652080739411,
+        "cubic": 64.01933058956699,
+        "scalar_cubic": 1.61810715316959
+      },
+      "max_refine_rel": 4.931640169569818e-07
+    },
+    {
+      "case": "CHF180",
+      "Re_b": "5301",
+      "Re_tau": "179.95",
+      "Pr": "1",
+      "forcing": "CHF",
+      "Nu": "21.19",
+      "source_folder": "stat/CHF/RETAU180_Pr1/",
+      "predictions": {
+        "nominal": 21.707301057960745,
+        "cubic": 29.987203211100205,
+        "scalar_cubic": 23.352743395700042
+      },
+      "error_pct": {
+        "nominal": 2.441250863429656,
+        "cubic": 41.51582449787732,
+        "scalar_cubic": 10.20643414676754
+      },
+      "max_refine_rel": 4.3410924188691524e-08
+    },
+    {
+      "case": "CHF500",
+      "Re_b": "17001",
+      "Re_tau": "495.54",
+      "Pr": "1",
+      "forcing": "CHF",
+      "Nu": "55.37",
+      "source_folder": "stat/CHF/RETAU500_Pr1/",
+      "predictions": {
+        "nominal": 52.85470948215695,
+        "cubic": 70.44146998151095,
+        "scalar_cubic": 57.46310179841941
+      },
+      "error_pct": {
+        "nominal": -4.542695535205077,
+        "cubic": 27.219559294764228,
+        "scalar_cubic": 3.780209135668078
+      },
+      "max_refine_rel": 8.561464692746767e-08
+    },
+    {
+      "case": "CHF1140",
+      "Re_b": "44001",
+      "Re_tau": "1131.77",
+      "Pr": "1",
+      "forcing": "CHF",
+      "Nu": "116.6",
+      "source_folder": "stat/CHF/RETAU1140_Pr1/",
+      "predictions": {
+        "nominal": 109.94837033778619,
+        "cubic": 142.3251179444308,
+        "scalar_cubic": 120.24187005044324
+      },
+      "error_pct": {
+        "nominal": -5.704656657130192,
+        "cubic": 22.062708357144768,
+        "scalar_cubic": 3.1233876933475457
+      },
+      "max_refine_rel": 1.426485409794509e-07
+    },
+    {
+      "case": "CHF2000",
+      "Re_b": "82501",
+      "Re_tau": "1971.75",
+      "Pr": "1",
+      "forcing": "CHF",
+      "Nu": "192.5",
+      "source_folder": "stat/CHF/RETAU2000_Pr1/",
+      "predictions": {
+        "nominal": 180.3750215033207,
+        "cubic": 229.48280398541073,
+        "scalar_cubic": 197.86261976657048
+      },
+      "error_pct": {
+        "nominal": -6.29869012814509,
+        "cubic": 19.21184622618739,
+        "scalar_cubic": 2.785776502114534
+      },
+      "max_refine_rel": 1.9877776558097082e-07
+    },
+    {
+      "case": "CHF3000",
+      "Re_b": "133000",
+      "Re_tau": "3022.14",
+      "Pr": "1",
+      "forcing": "CHF",
+      "Nu": "283.9",
+      "source_folder": "stat/CHF/RETAU3000_Pr1/",
+      "predictions": {
+        "nominal": 264.3912561906792,
+        "cubic": 332.3537920295962,
+        "scalar_cubic": 290.60197417711896
+      },
+      "error_pct": {
+        "nominal": -6.871695600324335,
+        "cubic": 17.06720395547596,
+        "scalar_cubic": 2.360681288171529
+      },
+      "max_refine_rel": 2.559071754504316e-07
+    },
+    {
+      "case": "CHF6000",
+      "Re_b": "284998",
+      "Re_tau": "6003.73",
+      "Pr": "1",
+      "forcing": "CHF",
+      "Nu": "530.5",
+      "source_folder": "stat/CHF/RETAU6000_Pr1/",
+      "predictions": {
+        "nominal": 490.3284096010398,
+        "cubic": 605.8754614243686,
+        "scalar_cubic": 540.4146686545417
+      },
+      "error_pct": {
+        "nominal": -7.572401583215871,
+        "cubic": 14.208381041351291,
+        "scalar_cubic": 1.8689290583490559
+      },
+      "max_refine_rel": 3.833372539396862e-07
+    }
+  ],
+  "mean_abs_error_pct": {
+    "UIH_all": {
+      "nominal": 9.300046612498361,
+      "cubic": 25.561338307498158,
+      "scalar_cubic": 17.555648887609667
+    },
+    "UIH_Pr_ge_0.25": {
+      "nominal": 4.695277046280005,
+      "cubic": 31.539005482852605,
+      "scalar_cubic": 3.737791421912314
+    },
+    "CHF_Pr1": {
+      "nominal": 5.571898394575037,
+      "cubic": 23.547587228800158,
+      "scalar_cubic": 4.020902970736381
+    }
+  },
+  "charge_sensitivity": [
+    {
+      "U": 1.5,
+      "closure": "nominal",
+      "Re": 5454.545454545454,
+      "Sc": 3926643.3258135114,
+      "crossover_y_plus": 0.1815675633689651,
+      "lengths_m": [
+        0.5,
+        3.0,
+        12.0,
+        30.0
+      ],
+      "current_per_wall_charge": [
+        2.8357690423858938e-08,
+        8.610300718938587e-08,
+        2.601056515297472e-07,
+        5.885491671123544e-07
+      ],
+      "max_refine_rel": 0.0013536455593375907
+    },
+    {
+      "U": 1.5,
+      "closure": "cubic",
+      "Re": 5454.545454545454,
+      "Sc": 3926643.3258135114,
+      "crossover_y_plus": 0.03460381061006504,
+      "lengths_m": [
+        0.5,
+        3.0,
+        12.0,
+        30.0
+      ],
+      "current_per_wall_charge": [
+        7.897803109045626e-08,
+        4.639314803560392e-07,
+        1.8163805288331926e-06,
+        4.371401311522622e-06
+      ],
+      "max_refine_rel": 0.0005830305082078491
+    },
+    {
+      "U": 1.5,
+      "closure": "scalar_cubic",
+      "Re": 5454.545454545454,
+      "Sc": 3926643.3258135114,
+      "crossover_y_plus": 0.0589885224700324,
+      "lengths_m": [
+        0.5,
+        3.0,
+        12.0,
+        30.0
+      ],
+      "current_per_wall_charge": [
+        4.7025497474349775e-08,
+        2.573688377438749e-07,
+        9.96214220615512e-07,
+        2.3922451163894356e-06
+      ],
+      "max_refine_rel": 0.0005866763508284301
+    },
+    {
+      "U": 3.0,
+      "closure": "nominal",
+      "Re": 10909.090909090908,
+      "Sc": 3926643.3258135114,
+      "crossover_y_plus": 0.18150728594416604,
+      "lengths_m": [
+        0.5,
+        3.0,
+        12.0,
+        30.0
+      ],
+      "current_per_wall_charge": [
+        4.5812414175039464e-08,
+        1.7516453593232125e-07,
+        6.183047194704628e-07,
+        1.4796908640513254e-06
+      ],
+      "max_refine_rel": 0.0009485579710858394
+    },
+    {
+      "U": 3.0,
+      "closure": "cubic",
+      "Re": 10909.090909090908,
+      "Sc": 3926643.3258135114,
+      "crossover_y_plus": 0.03460089697251547,
+      "lengths_m": [
+        0.5,
+        3.0,
+        12.0,
+        30.0
+      ],
+      "current_per_wall_charge": [
+        1.4279594387366772e-07,
+        8.474035420207021e-07,
+        3.3530688726449413e-06,
+        8.222710445474606e-06
+      ],
+      "max_refine_rel": 0.00027513847286819715
+    },
+    {
+      "U": 3.0,
+      "closure": "scalar_cubic",
+      "Re": 10909.090909090908,
+      "Sc": 3926643.3258135114,
+      "crossover_y_plus": 0.05898455426078796,
+      "lengths_m": [
+        0.5,
+        3.0,
+        12.0,
+        30.0
+      ],
+      "current_per_wall_charge": [
+        8.52567105818683e-08,
+        4.890289651296935e-07,
+        1.9249694625833103e-06,
+        4.715970782100243e-06
+      ],
+      "max_refine_rel": 0.0002834582204813696
+    },
+    {
+      "U": 6.0,
+      "closure": "nominal",
+      "Re": 21818.181818181816,
+      "Sc": 3926643.3258135114,
+      "crossover_y_plus": 0.1814725974417538,
+      "lengths_m": [
+        0.5,
+        3.0,
+        12.0,
+        30.0
+      ],
+      "current_per_wall_charge": [
+        7.347270286097727e-08,
+        3.295334755148893e-07,
+        1.2393998086564225e-06,
+        3.033348119254309e-06
+      ],
+      "max_refine_rel": 0.0005344707665154713
+    },
+    {
+      "U": 6.0,
+      "closure": "cubic",
+      "Re": 21818.181818181816,
+      "Sc": 3926643.3258135114,
+      "crossover_y_plus": 0.034599219105392875,
+      "lengths_m": [
+        0.5,
+        3.0,
+        12.0,
+        30.0
+      ],
+      "current_per_wall_charge": [
+        2.5945214443543185e-07,
+        1.547647740605065e-06,
+        6.1565393433316654e-06,
+        1.5241975175078345e-05
+      ],
+      "max_refine_rel": 0.00010925457571897557
+    },
+    {
+      "U": 6.0,
+      "closure": "scalar_cubic",
+      "Re": 21818.181818181816,
+      "Sc": 3926643.3258135114,
+      "crossover_y_plus": 0.05898226908481372,
+      "lengths_m": [
+        0.5,
+        3.0,
+        12.0,
+        30.0
+      ],
+      "current_per_wall_charge": [
+        1.542718211177915e-07,
+        9.041214988683224e-07,
+        3.58708548381582e-06,
+        8.876493081331853e-06
+      ],
+      "max_refine_rel": 0.00011976188638140872
+    }
+  ],
+  "max_scalar_refine_rel": 4.931640169569818e-07
+}
