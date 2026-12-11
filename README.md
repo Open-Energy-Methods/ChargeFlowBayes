@@ -31,6 +31,14 @@ The consolidated studies contain **3,360 strategy evaluations across 600 paired 
 
 [Scalar Nusselt comparison](results/scalar_closure/nusselt.png) · [Charge-current extrapolation sensitivity](results/scalar_closure/charge_sensitivity.png)
 
+### Radial DNS closure benchmark
+
+The new [radial DNS study](docs/RADIAL_DNS.md) reconstructs signed apparent scalar diffusivity from 17 published pipe-flow profiles (3,705 radial rows; 3,308 scored). The nominal closure has the lowest descriptive pointwise log-RMSE in all 17 cases, despite near-wall slopes of 3.035–3.328 in the source data. The cubic momentum and scalar-specific closures have the correct cubic limiting exponent but higher overall radial errors. This is a distinction between global profile agreement and near-wall physics, not a validation of high-Schmidt-number electrical transport.
+
+![Radial turbulent diffusivity comparison](results/dns_profiles/radial_closures.png)
+
+[Case-by-case results](results/dns_profiles/summary.json) · [Closure error plot](results/dns_profiles/closure_error.png) · [Raw source provenance](data/dns/README_profiles.md)
+
 ## Physical model
 
 The radial forward model solves the mean charge balance with axial advection, radial molecular and turbulent diffusion and electrical relaxation. A wall-clustered finite-volume scheme and implicit axial marching enforce fixed wall charge, axis symmetry and a neutral inlet.
@@ -52,6 +60,7 @@ Fast physical and scalar checks:
     python scripts/run_cabaleiro_benchmark.py
     python scripts/audit_source_profiles.py
     python scripts/scalar_closure_study.py
+    python scripts/dns_profile_study.py
 
 Full synthetic studies and release audit (substantial computation):
 
@@ -81,7 +90,7 @@ Key implementation modules: chargeflow/transport.py, chargeflow/bayes.py, charge
 
 ## Limitations and future work
 
-The reduced-order charge equation uses a prescribed wall charge, constant electrical conductivity and an eddy-diffusivity approximation. Full turbulent current-curve reproduction and experimental validation are outstanding. Scalar DNS is thermal, not electrical; the reference Prandtl numbers stop at 16, far below the synthetic oil Schmidt number of about 3.93 million. Correlated structural discrepancy, independent radial DNS profiles, cost-aware design and abstention policies remain future work.
+The reduced-order charge equation uses a prescribed wall charge, constant electrical conductivity and an eddy-diffusivity approximation. Full turbulent current-curve reproduction and experimental validation are outstanding. Scalar DNS is thermal, not electrical; the reference Prandtl numbers stop at 16, far below the synthetic oil Schmidt number of about 3.93 million. Correlated structural discrepancy, probabilistic radial closure learning, cost-aware design and abstention policies remain future work.
 
 Finite-grid inference is used; no NUTS or HMC implementation is claimed. Numerical refinement of selected design histories is not a full adaptive-policy convergence guarantee. Negative results, including the absence of general adaptive superiority and undercoverage under model misspecification, are retained.
 

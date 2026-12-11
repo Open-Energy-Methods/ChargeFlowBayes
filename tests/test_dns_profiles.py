@@ -47,3 +47,27 @@ def test_source_rows_wall_normalization():
     assert p['apparent'][1]==pytest.approx(5.005207284e-7/1.000657681)
     assert metrics(p)['heat_flux_max_abs']<.002
     # This excerpt tests parsing/normalization only, not full-profile integrals.
+
+
+def test_archived_profiles_and_summary_reproduce():
+    import csv, hashlib, json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    manifest=list(csv.DictReader((root/'data/dns/profile_manifest.csv').open()))
+    summary=json.loads((root/'results/dns_profiles/summary.json').read_text())
+    assert len(manifest)==summary['case_count']==17
+    assert {r['case'] for r in manifest}=={r['case'] for r in summary['cases']}
+    counts=np.zeros(4,dtype=int)
+    for r in summary['cases']:
+        raw=root/'data/dns/profiles'/(r['case']+'.dat')
+        assert hashlib.sha256(raw.read_bytes()).hexdigest()==r['sha256']
+        p=reconstruct(np.loadtxt(raw),float(r['Re_tau']),float(r['Pr']),r['forcing'])
+        m=metrics(p)
+        for k in ('rows','scored','countergradient','unresolved','near_wall_n'):
+            assert m[k]==r[k]
+        for k in ('Nu_integral','Re_b_integral','near_wall_slope','heat_flux_max_abs','momentum_max_abs'):
+            assert m[k]==pytest.approx(r[k],rel=1e-8,abs=1e-10)
+        for c in m['log10_rmse']:
+            assert m['log10_rmse'][c]==pytest.approx(r['log10_rmse'][c],rel=1e-8,abs=1e-10)
+        counts+=np.array([m[k] for k in ('rows','scored','countergradient','unresolved')])
+    np.testing.assert_array_equal(counts,[summary[k] for k in ('rows','scored','countergradient','unresolved')])

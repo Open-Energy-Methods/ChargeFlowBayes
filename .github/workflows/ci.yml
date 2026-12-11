@@ -37,6 +37,8 @@ jobs:
           python scripts/verify_reconciliation.py
       - name: Reproduce scalar closure study
         run: python scripts/scalar_closure_study.py
+      - name: Replay archived radial DNS study
+        run: python scripts/dns_profile_study.py
       - uses: actions/upload-artifact@v4
         with:
           name: verification
@@ -45,3 +47,4 @@ jobs:
             results/scalar_closure/
             results/release/audit.json
             results/release/reconciliation.json
+            results/dns_profiles/
