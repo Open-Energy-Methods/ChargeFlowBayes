@@ -2,6 +2,8 @@
 
 ## Unreleased — consolidated research update
 
+- Archive 17 published thermal DNS radial profiles and reconstruct 3,705 signed apparent diffusivity rows with stagger-aware normalization, flux balance checks, source hashes and offline replay. Preserve countergradient and unresolved rows; compare three closures and document scoring limitations.
+
 - Restore and verify 900 robust-design and 2,100 discrepancy-aware campaign records on GitHub.
 - Add model averaging, deterministic expected information gain, independent discrepancy-scale inference and diagnostic experiment selection.
 - Add the partial nonlinear Cabaleiro comparison and the finite-length Abedian–Sonin core approximation.
