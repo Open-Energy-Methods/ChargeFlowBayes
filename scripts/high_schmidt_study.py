@@ -69,6 +69,8 @@ def run():
     ident=dict(columns=['log10_wall_charge','log10_molecular_D','log10_uniform_closure_multiplier'],
         jacobian=jac.tolist(),singular_values=sv.tolist(),condition_number=float(sv[0]/sv[-1]),
         D_closure_column_cosine=float(jac[:,1]@jac[:,2]/(np.linalg.norm(jac[:,1])*np.linalg.norm(jac[:,2]))))
+    # Historical field first_training_y stores z, the transformed wall coordinate.
+    # Retain this field for exact replay of the archived numerical records.
     result=dict(scope='conditional thermal-to-oil sensitivity; not calibrated electrical posterior',seed=SEED,draws_per_scenario=N,
         reference=dict(case='UIH16',Pr=pr,Re_tau=rp,first_training_y=float(10**anchor['x'][:,0].min()-1)),
         source_hashes={k:v['sha256'] for k,v in cases.items()},oil=dict(Sc=OIL.Sc,D=OIL.D,tau=OIL.tau),

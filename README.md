@@ -49,6 +49,14 @@ Blocked validation is less favourable: withholding every UIH case increases GP r
 
 [Methods and limitations](docs/PROBABILISTIC_CLOSURE.md) · [75 held-out evaluations](results/probabilistic_closure/study.json) · [Coverage by case](results/probabilistic_closure/coverage.png)
 
+### Conditional high-Schmidt-number transfer
+
+The thermal-to-oil [transfer sensitivity study](docs/HIGH_SCHMIDT.md) uses 64 coherent reference GP draws under four explicit transfer hypotheses (256 matched scenario-draw records, 3,072 current predictions). At 3 m/s and 30 m, the suppression and amplification hypotheses give median current per unit wall charge of 1.525e-6 and 5.787e-6 m³/s. The uncertain-transfer scenario gives a conditional 5th–95th percentile range of 0.762e-6–4.437e-6 m³/s. These are assumption-dependent sensitivity results, not calibrated oil intervals. The GP is not evaluated at the oil Schmidt number.
+
+![Conditional streaming-current sensitivity](results/high_schmidt/current.png)
+
+The local three-column log-current Jacobian has condition number 75.4 in the chosen coordinates, and the molecular diffusivity and uniform turbulent-closure-amplitude columns have cosine similarity 0.979. This motivates joint inference with closure uncertainty rather than fitting ionic diffusivity under a fixed closure. [Results and diagnostics](results/high_schmidt/study.json) · [Crossover figure](results/high_schmidt/crossover.png).
+
 ## Physical model
 
 The radial forward model solves the mean charge balance with axial advection, radial molecular and turbulent diffusion and electrical relaxation. A wall-clustered finite-volume scheme and implicit axial marching enforce fixed wall charge, axis symmetry and a neutral inlet.
@@ -75,6 +83,7 @@ Fast physical and scalar checks:
 Whole-case probabilistic closure cross-validation (archived thermal DNS, no network required):
 
     python scripts/probabilistic_closure_study.py
+    python scripts/high_schmidt_study.py
 
 Full synthetic studies and release audit (substantial computation):
 
@@ -104,7 +113,7 @@ Key implementation modules: chargeflow/transport.py, chargeflow/bayes.py, charge
 
 ## Limitations and future work
 
-The reduced-order charge equation uses a prescribed wall charge, constant electrical conductivity and an eddy-diffusivity approximation. Full turbulent current-curve reproduction and experimental validation are outstanding. Scalar DNS is thermal, not electrical; the reference Prandtl numbers stop at 16, far below the synthetic oil Schmidt number of about 3.93 million. Correlated structural discrepancy in charge observations, physically justified high-Schmidt-number transfer, propagation of coherent closure functions through the charge solver, cost-aware design and abstention policies remain future work.
+The reduced-order charge equation uses a prescribed wall charge, constant electrical conductivity and an eddy-diffusivity approximation. Full turbulent current-curve reproduction and experimental validation are outstanding. Scalar DNS is thermal, not electrical; the reference Prandtl numbers stop at 16, far below the synthetic oil Schmidt number of about 3.93 million. Correlated structural discrepancy in charge observations, physically validated high-Schmidt-number transfer, joint Bayesian inversion with uncertain closures, cost-aware design and abstention policies remain future work.
 
 Finite-grid inference is used; no NUTS or HMC implementation is claimed. Numerical refinement of selected design histories is not a full adaptive-policy convergence guarantee. Negative results, including the absence of general adaptive superiority and undercoverage under model misspecification, are retained.
 

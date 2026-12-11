@@ -39,3 +39,45 @@ def test_joint_draws_reproducible_and_coherent():
     np.testing.assert_array_equal(a,b)
     assert np.corrcoef(a[:,0],a[:,1])[0,1]>.8
     assert a.shape==(256,32)
+
+
+def test_archived_transfer_study_integrity_and_replay():
+    import hashlib,json
+    from pathlib import Path
+    from scripts.high_schmidt_study import simulate
+    root=Path(__file__).resolve().parents[1]
+    s=json.loads((root/'results/high_schmidt/study.json').read_text())
+    assert s['draws_per_scenario']==64 and len(s['rows'])==256
+    for n,h in s['source_hashes'].items():
+        assert hashlib.sha256((root/'data/dns/profiles'/(n+'.dat')).read_bytes()).hexdigest()==h
+    assert len(s['source_hashes'])==17
+    q=np.asarray(s['reference_q']);draws=np.asarray(s['reference_draws']);assert draws.shape==(64,len(q))
+    assert s['oil']['Sc']==pytest.approx(OIL.Sc)
+    pr=s['reference']['Pr'];rp=s['target_Re_tau']
+    assert set(s['summary'])=={'frozen','suppressed','amplified','uncertain'}
+    for name in s['summary']:
+        rows=[r for r in s['rows'] if r['scenario']==name]
+        assert sorted(r['draw'] for r in rows)==list(range(64))
+        assert np.asarray([r['current'] for r in rows]).shape==(64,3,4)
+        for r in rows:
+            f=TransferredClosure(q,draws[r['draw']],OIL.Sc,pr,r['beta'])
+            delta,resistance=cubic_layer(OIL.Sc,f.a)
+            assert r['a']==pytest.approx(f.a,rel=1e-10)
+            assert r['crossover_asymptotic']==pytest.approx(delta,rel=1e-10)
+            assert r['planar_resistance']==pytest.approx(resistance,rel=1e-10)
+            for a,b in zip(r['crossover'],rp):
+                assert f(a,b)==pytest.approx(1/OIL.Sc,rel=1e-7,abs=1e-16)
+            assert np.isfinite(r['current']).all() and (np.asarray(r['current'])>0).all()
+        for key in ('current','crossover','crossover_asymptotic','a','planar_resistance'):
+            np.testing.assert_allclose(np.quantile([r[key] for r in rows],[.05,.5,.95],axis=0),s['summary'][name][key],rtol=1e-9,atol=1e-14)
+        r=next(r for r in rows if r['draw']==15)
+        f=TransferredClosure(q,draws[15],OIL.Sc,pr,r['beta'])
+        current,_,_=simulate(f)
+        np.testing.assert_allclose(current,r['current'],rtol=2e-6,atol=1e-15)
+    jac=np.asarray(s['local_sensitivity']['jacobian']);assert jac.shape==(12,3)
+    np.testing.assert_allclose(jac[:,0],1)
+    sv=np.linalg.svd(jac,compute_uv=False)
+    np.testing.assert_allclose(sv,s['local_sensitivity']['singular_values'],rtol=1e-9)
+    assert sv[0]/sv[-1]==pytest.approx(s['local_sensitivity']['condition_number'])
+    assert len(s['refinement'])==16
+    assert max(r['max_rel'] for r in s['refinement'])<.002

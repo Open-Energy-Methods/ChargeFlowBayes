@@ -2,6 +2,8 @@
 
 ## Unreleased — consolidated research update
 
+- Add conditional high-Schmidt transfer sensitivity using 64 coherent thermal-reference GP draws, four explicit transfer hypotheses, cubic asymptotic resistance checks, 3,072 current predictions, local identifiability diagnostic and resolution checks. Preserve the high-Sc deployment guard and distinguish assumed transfer uncertainty from physical calibration.
+
 - Add a physics-constrained Gaussian-process scalar closure with correlated case-level uncertainty, 17 whole-case cross-validation folds, three prior configurations and blocked regime holdouts. Archive 75 evaluated case records and predictive curves; document overcoverage, failed UIH transfer and strict default parameter-domain gating.
 
 - Archive 17 published thermal DNS radial profiles and reconstruct 3,705 signed apparent diffusivity rows with stagger-aware normalization, flux balance checks, source hashes and offline replay. Preserve countergradient and unresolved rows; compare three closures and document scoring limitations.
