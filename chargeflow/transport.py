@@ -32,9 +32,10 @@ class ChargeModel:
     Sct : turbulent Schmidt number for charge
     damping_power : 2 (van Driest, default) or 1 (cubic near-wall stress test)
     n : number of radial nodes; y1p : first node from the wall in wall units
+    scalar_closure : optional exploratory passive-scalar closure; default unchanged
     """
 
-    def __init__(self, fluid, R, U, Sct=1.0, damping_power=2.0, n=400, y1p=None, laminar_K=None):
+    def __init__(self, fluid, R, U, Sct=1.0, damping_power=2.0, n=400, y1p=None, laminar_K=None, scalar_closure=None):
         self.fluid, self.R, self.U, self.Sct = fluid, R, U, Sct
         self.flow = PipeFlow(U, R, fluid.nu)
         Rp = self.flow.Rp
@@ -45,7 +46,12 @@ class ChargeModel:
         self.yp = y
         self.rp = Rp - y                              # radius, descending (wall first)
         ym = 0.5 * (y[1:] + y[:-1])
-        if laminar_K is None:
+        if scalar_closure is not None:
+            if laminar_K is not None:
+                raise ValueError("Choose scalar_closure or laminar_K, not both")
+            from .scalar_closure import scalar_eddy_plus
+            self.Kf = 1.0 / fluid.Sc + scalar_eddy_plus(ym, Rp, scalar_closure, Sct)
+        elif laminar_K is None:
             self.Kf = 1.0 / fluid.Sc + nut_plus(ym, Rp, damping_power) / Sct   # (D + D_t)/nu at faces
         else:
             self.Kf = np.full(len(ym), laminar_K)

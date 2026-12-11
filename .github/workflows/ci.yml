@@ -28,7 +28,11 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Regenerate G1 verification record
         run: python scripts/run_v02_verification.py
+      - name: Reproduce scalar closure study
+        run: python scripts/scalar_closure_study.py
       - uses: actions/upload-artifact@v4
         with:
           name: verification
-          path: results/v02/verification.json
+          path: |
+            results/v02/verification.json
+            results/scalar_closure/
