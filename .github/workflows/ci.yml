@@ -28,6 +28,13 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Regenerate G1 verification record
         run: python scripts/run_v02_verification.py
+      - name: Verify committed research records
+        run: |
+          test -s results/robust_design/study.json
+          test -s results/discrepancy/study.json
+          test -s results/scalar_closure/study.json
+          python scripts/release_audit.py
+          python scripts/verify_reconciliation.py
       - name: Reproduce scalar closure study
         run: python scripts/scalar_closure_study.py
       - uses: actions/upload-artifact@v4
@@ -36,3 +43,5 @@ jobs:
           path: |
             results/v02/verification.json
             results/scalar_closure/
+            results/release/audit.json
+            results/release/reconciliation.json

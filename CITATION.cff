@@ -2,15 +2,13 @@ cff-version: 1.2.0
 message: "If you use this software, cite the repository and the specific released version."
 title: "ChargeFlowBayes"
 type: software
-version: "0.2.0"
-date-released: "2026-12-01"
 authors:
   - family-names: Sivaprasadan
     given-names: Abhijith
     orcid: "https://orcid.org/0009-0009-8429-1266"
 repository-code: "https://github.com/Open-Energy-Methods/ChargeFlowBayes"
 license: "BSD-3-Clause"
-abstract: "Research prototype for Bayesian inference and sequential experimental design in flow electrification of dielectric liquids. A radial turbulent pipe-flow charge-transport model (mixing-length eddy diffusivity, constant wall charge, charge relaxation) is verified against exact solutions, published property values and textbook correlations, then used for grid-exact Bayesian inference, simulation-based calibration, identifiability and model-misspecification studies, and expected-information-gain design. Synthetic observations only; no experimental validation."
+abstract: "Research prototype for Bayesian inference and sequential experimental design in flow electrification of dielectric liquids. A radial turbulent pipe-flow charge-transport model (mixing-length eddy diffusivity, constant wall charge, charge relaxation) is verified against exact solutions, published property values and textbook correlations, then used for finite-grid Bayesian inference, simulation-based calibration, model averaging, independent model-discrepancy inference and expected-information-gain design. Includes partial published theoretical and external passive-scalar integral benchmarks. Synthetic charge observations only; no experimental charge validation."
 keywords:
   - flow electrification
   - streaming current

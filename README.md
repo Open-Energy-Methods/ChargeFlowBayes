@@ -10,7 +10,7 @@ ChargeFlowBayes investigates how reliably wall-charge density and ionic diffusiv
 
 ## Main findings
 
-The following reference results are from the locally completed development studies. The numerical source and unit tests are reconciled on GitHub; full regenerated campaign records must pass the separate reference-agreement audit before they are committed. See [reconciliation status](docs/RECONCILIATION.md) and [reference metrics](data/reconciliation_reference.csv).
+The consolidated studies contain **3,360 strategy evaluations across 600 paired synthetic truth cases**. GitHub Actions regenerated 3,000 previously unpublished campaign records and passed all 50 historical summary comparisons and 68 tests (see [reproduction run](https://github.com/Open-Energy-Methods/ChargeFlowBayes/actions/runs/48823025523)). Two of the four checked result files were byte-identical to their archived counterparts; the other two passed numerical agreement checks. See [results audit](results/release/audit.json), [reconciliation report](results/release/reconciliation.json) and [reference metrics](data/reconciliation_reference.csv).
 
 | Question | Historical reference result |
 |---|---|
@@ -20,6 +20,16 @@ The following reference results are from the locally completed development studi
 | Does adaptivity beat a strong baseline? | No statistically established parameter-error advantage over a greedy optimized fixed design. |
 | Does discrepancy-aware inference help? | Structured-bias coverage improves from 31.7% to 61.7%; additional-scatter coverage improves from 56.7% to 78.3%. Neither establishes general robustness. |
 | How credible is the mixing closure? | Corrected bulk-DNS mean friction-factor error 2.11%; scalar-specific closure gives 4.02% mean Nusselt error across six CHF cases. Large high-Schmidt-number extrapolation remains unvalidated. |
+
+### Results at a glance
+
+![Model-form uncertainty and interval coverage](results/release/figures/robust_coverage.png)
+
+![Discrepancy-aware inference and interval coverage](results/release/figures/discrepancy_coverage.png)
+
+[Single-closure coverage](results/release/figures/v02_coverage.png) · [Held-out predictive log score](results/release/figures/predictive_logscore.png) · [Bulk DNS friction factor](results/release/figures/dns_friction.png)
+
+[Scalar Nusselt comparison](results/scalar_closure/nusselt.png) · [Charge-current extrapolation sensitivity](results/scalar_closure/charge_sensitivity.png)
 
 ## Physical model
 
@@ -56,7 +66,7 @@ Full synthetic studies and release audit (substantial computation):
     python scripts/verify_reconciliation.py
     python -m pytest -q
 
-The release audit checks 3,360 strategy records across 600 paired truth cases, including pairing, measurement uniqueness, holdout leakage and numerical summaries. The reference-agreement check additionally compares all 50 robust/discrepancy scenario-strategy RMSE and coverage summaries against the historical local records. The full-record tests explicitly skip if those records are absent. They must pass without skips in a full reproduction.
+The release audit checks 3,360 strategy records across 600 paired truth cases, including pairing, measurement uniqueness, holdout leakage and numerical summaries. The reference-agreement check additionally compares all 50 robust/discrepancy scenario-strategy RMSE and coverage summaries against the historical local records. The complete records are tracked in the repository. CI checks their presence and recomputes the stored-record audit and historical agreement gate. A fresh full reproduction can be requested via the read-only Full research reproduction workflow. For pinned dependency versions see `requirements-reproduction.txt` and [the recorded environment](results/release/reproduced_environment.json).
 
 ## Research record
 

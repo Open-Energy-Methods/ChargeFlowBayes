@@ -11,3 +11,9 @@ The independently recorded reference metrics in data/reconciliation_reference.cs
 The workflow uploads generated artifacts even if a gate fails. Only after successful tests and reference agreement can it commit regenerated files directly to this reconciliation branch, using a fast-forward push that refuses to proceed if the head has changed. It cannot change main or release tags. Generated records are not misrepresented as original historical commit objects.
 
 The full historical documentation, archive-specific environment records and original Git identities remain in the local archive. No formal new version is tagged by this workflow. Full physical validation remains open; thermal scalar DNS and synthetic inference are not transformer-oil charge experiments.
+
+## Completed reconciliation — 2026-12-11
+
+GitHub Actions run 48823025523 completed successfully and committed regenerated outputs as e4855aa3ec34a5dc861774aa6ea3f7100d4152fd. Its log records 68 passing tests, 50/50 reference summary groups, and passing scalar, DNS and record checks. The robust-design and scalar study JSON files match the archived SHA-256 digests exactly; discrepancy and release-audit JSON files do not. This is numerical agreement at the recorded tolerances, not exact per-campaign equivalence for all files.
+
+The temporary branch-writing workflow has served its purpose. Its replacement is manually dispatched, read-only and uploads artifacts for review; it does not push regenerated records. Routine CI now checks that the committed record files exist and reruns the release audit. The original source commit identities and some archive documentation are not reconstructed. The next GitHub release must not be presented as the exact original local tag.
