@@ -2,6 +2,8 @@
 
 ## Unreleased — consolidated research update
 
+- Add joint Bayesian inversion over a finite bank of coherent DNS-informed closure functions and transfer-coefficient quadrature, with 180 synthetic truths, 720 matched evaluations, predictive holdout, paired bootstrap comparisons and subset refinement. Preserve failed continuous-beta calibration and excluded-model negative results.
+
 - Add conditional high-Schmidt transfer sensitivity using 64 coherent thermal-reference GP draws, four explicit transfer hypotheses, cubic asymptotic resistance checks, 3,072 current predictions, local identifiability diagnostic and resolution checks. Preserve the high-Sc deployment guard and distinguish assumed transfer uncertainty from physical calibration.
 
 - Add a physics-constrained Gaussian-process scalar closure with correlated case-level uncertainty, 17 whole-case cross-validation folds, three prior configurations and blocked regime holdouts. Archive 75 evaluated case records and predictive curves; document overcoverage, failed UIH transfer and strict default parameter-domain gating.
