@@ -2,6 +2,8 @@
 
 ## Unreleased — consolidated research update
 
+- Add parameter-targeted design with nuisance-marginalized mutual information, 25-site forward tables, separately trained greedy fixed comparators and 630 paired evaluations. Retain lack of established adaptive D-MSE superiority and audit acquisition resolution sensitivity.
+
 - Add joint Bayesian inversion over a finite bank of coherent DNS-informed closure functions and transfer-coefficient quadrature, with 180 synthetic truths, 720 matched evaluations, predictive holdout, paired bootstrap comparisons and subset refinement. Preserve failed continuous-beta calibration and excluded-model negative results.
 
 - Add conditional high-Schmidt transfer sensitivity using 64 coherent thermal-reference GP draws, four explicit transfer hypotheses, cubic asymptotic resistance checks, 3,072 current predictions, local identifiability diagnostic and resolution checks. Preserve the high-Sc deployment guard and distinguish assumed transfer uncertainty from physical calibration.

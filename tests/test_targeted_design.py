@@ -29,3 +29,42 @@ def test_nested_quantization_and_excluded_sites():
     assert np.isneginf(a[:,1]).all()
     assert np.all(b[:,[0,2]]>=a[:,[0,2]]-2e-6)
     assert np.all(np.diff(a[:,[0,2]],axis=0)<=2e-6)
+
+
+def test_archived_targeted_pilot_integrity_and_replay():
+    import hashlib,json
+    from pathlib import Path
+    from scripts.audit_targeted_design import integrity,paired_targets
+    from scripts.targeted_design_study import build_model,assess
+    root=Path(__file__).resolve().parents[1];p=root/'results/targeted_design'
+    s=json.loads((p/'study.json').read_text());truth=integrity(s)
+    assert hashlib.sha256((p/'forward.npz').read_bytes()).hexdigest()==s['forward_sha256']
+    assert hashlib.sha256((root/'results/joint_inverse/forward.npz').read_bytes()).hexdigest()==s['source_forward_sha256']
+    assert s['overlap_max_relative']<1e-3
+    with np.load(p/'forward.npz') as z:
+        assert z['bank'].shape==(16,5,13,25)
+        np.testing.assert_array_equal(z['designs'],s['designs'])
+        np.testing.assert_allclose(z['weights'],s['beta_weights'])
+        m=build_model(z['logD'],z['bank'],z['beta'],z['weights'],16,81,41)
+        for name in s['summary']:
+            r=next(r for r in s['rows'] if r['scenario']==name and r['seed']==5 and r['arm']=='diffusivity_adaptive')
+            v=assess(m,truth[name,5],r['arm'],r['chosen'])
+            for k in ('mean','sd','bounds90','holdout_logscore','holdout_pit'):
+                np.testing.assert_allclose(v[k],r[k],rtol=1e-7,atol=1e-9)
+    for name,arms in s['paired'].items():
+        for key,v in arms.items():
+            a,b=key.split(' minus ')
+            rr=lambda arm:sorted([r for r in s['rows'] if r['scenario']==name and r['arm']==arm],key=lambda r:r['seed'])
+            d=np.asarray([r['err'] for r in rr(a)])**2-np.asarray([r['err'] for r in rr(b)])**2
+            np.testing.assert_allclose(d.mean(axis=0),v['mean'],atol=1e-12)
+    assert len(paired_targets(s))==3
+
+
+def test_refinement_regret_and_near_ties():
+    from scripts.audit_targeted_design import compare
+    base=np.array([[[.4,.3,np.nan],[.3,.2,np.nan],[.2,.1,np.nan]]])
+    ref=np.array([[[.4,.41,np.nan],[.3,.2,np.nan],[.1,.11,np.nan]]])
+    r=compare(base,ref)
+    assert r['joint']['changed']==1 and r['joint']['max_regret_nats']==pytest.approx(.01)
+    assert r['physical']['changed']==0 and r['physical']['max_regret_nats']==0
+    assert r['diffusivity']['reference_gap_nats'][0]==pytest.approx(.01)
