@@ -68,3 +68,28 @@ def test_refinement_regret_and_near_ties():
     assert r['joint']['changed']==1 and r['joint']['max_regret_nats']==pytest.approx(.01)
     assert r['physical']['changed']==0 and r['physical']['max_regret_nats']==0
     assert r['diffusivity']['reference_gap_nats'][0]==pytest.approx(.01)
+
+
+def test_archived_combined_refinement_audit():
+    import hashlib,json
+    from pathlib import Path
+    from scripts.audit_targeted_design import compare,paired_targets,integrity,histories
+    root=Path(__file__).resolve().parents[1];p=root/'results/targeted_design'
+    s=json.loads((p/'study.json').read_text());a=json.loads((p/'refinement_audit.json').read_text())
+    assert hashlib.sha256((p/'study.json').read_bytes()).hexdigest()==a['source_sha256']
+    expected=histories(integrity(s))
+    assert json.loads(json.dumps(expected))==a['histories']
+    assert len(expected)==7
+    scores={k:np.asarray(v,dtype=float) for k,v in a['scores'].items()}
+    for v in scores.values():
+        assert v.shape==(7,3,25) and np.isnan(v[:,:,18]).all()
+        assert np.nanmin(v)>=-1e-5 and np.nanmax(np.diff(v,axis=1))<=1e-5
+        for i,h in enumerate(expected):
+            for j,_ in h['obs']:assert np.isnan(v[i,:,j]).all()
+    for name,x,y in [('base_to_combined','base','combined'),('base_to_combined_bins','base','combined_bins'),('combined_to_combined_bins','combined','combined_bins')]:
+        v=compare(scores[x],scores[y])
+        for k,r in v.items():
+            for f,value in r.items():np.testing.assert_allclose(value,a['comparisons'][name][k][f],atol=1e-12)
+    for n,v in paired_targets(s).items():
+        for arm,r in v.items():
+            for k,value in r.items():np.testing.assert_allclose(value,a['paired_targets'][n][arm][k],atol=1e-12)

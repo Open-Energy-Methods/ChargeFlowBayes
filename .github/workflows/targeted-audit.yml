@@ -1,18 +1,13 @@
 name: Targeted design refinement audit
 on:
-  push:
-    branches: [research/targeted-design]
-    paths: ['.github/workflows/targeted-audit.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   audit:
-    if: github.repository == 'Open-Energy-Methods/ChargeFlowBayes' && github.ref == 'refs/heads/research/targeted-design'
+    if: github.repository == 'Open-Energy-Methods/ChargeFlowBayes'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    permissions:
-      contents: write
     env:
       OPENBLAS_NUM_THREADS: '2'
       OMP_NUM_THREADS: '2'
@@ -29,14 +24,3 @@ jobs:
         with:
           name: targeted-refinement-audit
           path: results/targeted_design/refinement_audit.json
-      - name: Commit audit on research branch
-        run: |
-          git fetch origin research/targeted-design
-          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/targeted_design/refinement_audit.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Archive combined acquisition-resolution sensitivity"
-            git push origin HEAD:refs/heads/research/targeted-design
-          fi

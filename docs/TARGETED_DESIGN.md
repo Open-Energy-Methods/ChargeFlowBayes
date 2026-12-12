@@ -27,3 +27,17 @@ All 18 paired pointwise 95% bootstrap intervals for D MSE (adaptive minus corres
 The original four-history decision audit changes 0/0/2 of four joint/physical/D choices when refining bins, 0/1/2 for physical grid refinement and 0/1/1 for bank refinement. Maximum D utility regret evaluated on each refined configuration is 0.01135, 0.00244 and 0.00263 nats respectively. Near-ties and score shifts both matter; changed argmax alone does not establish substantive performance degradation.
 
 The new audit script independently checks record integrity and computes paired target-versus-joint comparisons. It also examines seven predeclared fixed histories (prior, two per scenario at seeds 5 and 20), jointly refining closure bank, physical grid and observation bins, then further doubling bins. These histories reuse the existing test cases only for numerical sensitivity, not policy training. Refined utility regret is measured against the discrete refined score, not a continuous-EIG oracle. The transfer quadrature remains at five nodes. This is not a full adaptive-policy replay. No result from this audit is used to retrospectively select the pilot winner.
+
+## Completed combined-refinement audit
+
+Run 48954226912 completed and archived refinement_audit.json in 8be5383967004911617ae157ecb5e5ae2e620402. Comparing base to combined 16-curve, 41x31, 386-bin configuration on seven fixed histories gives:
+
+| Objective | Changed choices | Max refined regret (nats) | Max absolute score shift (nats) |
+|---|---:|---:|---:|
+| Joint | 2/7 | 0.055072 | 0.298708 |
+| Physical | 2/7 | 0.009088 | 0.202858 |
+| Diffusivity | 0/7 | 0 | 0.085830 |
+
+Further bin refinement from 194 to 386 bins with bank and physical grid held constant changes 1/7 joint and 2/7 physical choices, no D choices. Maximum corresponding regrets 0.011586 and 0.009088 nats. The refined prior D-choice gap is only 0.000108 nats. This is not numerical convergence: the earlier four histories showed D-choice sensitivity, the new seven do not, and scores can change substantially even when choices agree. No whole-policy replay at refined resolution or beta-quadrature refinement was performed. No acceptable regret tolerance has been established for a real experiment.
+
+Six additional paired target-vs-joint adaptive D-MSE comparisons show five 95% bootstrap intervals containing zero; physical-targeted minus joint on fresh transfer has mean +0.009784 and interval [+0.000994,+0.021075] log10 squared, favouring joint. Exploratory, not adjusted for multiplicity, and not a definitive policy ranking. Across 90 campaigns per adaptive arm, site 24 (6 m/s, 30 m) is chosen 90 times by each and site 4 (1.5 m/s, 30 m) is chosen 83/84/80 times. The common initial measurement backbone motivates a hybrid design, but its performance is not yet tested. Equal costs remain assumed. Routine CI checks the archived scores, grouping and comparisons; both full workflows are now read-only and manually dispatched. The next step is a converged, independently evaluated design study or a transparent cost-aware pilot, not a superiority claim.

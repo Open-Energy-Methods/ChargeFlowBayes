@@ -67,11 +67,11 @@ The [joint inverse study](docs/JOINT_INVERSE.md) compares four inference methods
 
 ### Parameter-targeted experimental design
 
-The [targeted-design pilot](docs/TARGETED_DESIGN.md) compares joint, physical-parameter and diffusivity-only information gain against separately trained fixed plans and the historical fixed plan. Across 90 synthetic truths (630 paired strategy evaluations), none of the 18 adaptive-versus-fixed diffusivity MSE bootstrap intervals excludes zero. The lowest descriptive D RMSE depends on the truth scenario; there is no established adaptive superiority or equivalence. Acquisition decisions are resolution-sensitive, particularly for diffusivity-only information gain.
+The [targeted-design pilot](docs/TARGETED_DESIGN.md) compares joint, physical-parameter and diffusivity-only information gain against separately trained fixed plans and the historical fixed plan. Across 90 synthetic truths (630 paired strategy evaluations), none of the 18 adaptive-versus-fixed diffusivity MSE bootstrap intervals excludes zero. The lowest descriptive D RMSE depends on the truth scenario; there is no established adaptive superiority or equivalence. Acquisition decisions are resolution-sensitive in a history-dependent manner. A seven-history combined refinement changes 2/7 joint and 2/7 physical choices, with no D-choice changes; the earlier four-history one-factor audit did find D-choice changes. Full policy convergence remains open.
 
 ![Parameter-targeted design comparison](results/targeted_design/comparison.png)
 
-[Campaign results](results/targeted_design/study.json) · [Expanded forward table](results/targeted_design/forward.npz)
+[Campaign results](results/targeted_design/study.json) · [Expanded forward table](results/targeted_design/forward.npz) · [Combined refinement audit](results/targeted_design/refinement_audit.json)
 
 ## Physical model
 
