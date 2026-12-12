@@ -65,6 +65,14 @@ The [joint inverse study](docs/JOINT_INVERSE.md) compares four inference methods
 
 [Campaign records and numerical audits](results/joint_inverse/study.json) · [Forward tables](results/joint_inverse/forward.npz)
 
+### Parameter-targeted experimental design
+
+The [targeted-design pilot](docs/TARGETED_DESIGN.md) compares joint, physical-parameter and diffusivity-only information gain against separately trained fixed plans and the historical fixed plan. Across 90 synthetic truths (630 paired strategy evaluations), none of the 18 adaptive-versus-fixed diffusivity MSE bootstrap intervals excludes zero. The lowest descriptive D RMSE depends on the truth scenario; there is no established adaptive superiority or equivalence. Acquisition decisions are resolution-sensitive in a history-dependent manner. A seven-history combined refinement changes 2/7 joint and 2/7 physical choices, with no D-choice changes; the earlier four-history one-factor audit did find D-choice changes. Full policy convergence remains open.
+
+![Parameter-targeted design comparison](results/targeted_design/comparison.png)
+
+[Campaign results](results/targeted_design/study.json) · [Expanded forward table](results/targeted_design/forward.npz) · [Combined refinement audit](results/targeted_design/refinement_audit.json)
+
 ## Physical model
 
 The radial forward model solves the mean charge balance with axial advection, radial molecular and turbulent diffusion and electrical relaxation. A wall-clustered finite-volume scheme and implicit axial marching enforce fixed wall charge, axis symmetry and a neutral inlet.
@@ -97,6 +105,11 @@ Joint inverse study (rebuilds forward tables; more expensive):
 
     python scripts/joint_inverse_study.py
 
+Targeted-design pilot and fixed-history numerical audit:
+
+    python scripts/targeted_design_study.py
+    python scripts/audit_targeted_design.py
+
 Full synthetic studies and release audit (substantial computation):
 
     python scripts/model_aware_pilot.py
@@ -125,7 +138,7 @@ Key implementation modules: chargeflow/transport.py, chargeflow/bayes.py, charge
 
 ## Limitations and future work
 
-The reduced-order charge equation uses a prescribed wall charge, constant electrical conductivity and an eddy-diffusivity approximation. Full turbulent current-curve reproduction and experimental validation are outstanding. Scalar DNS is thermal, not electrical; the reference Prandtl numbers stop at 16, far below the synthetic oil Schmidt number of about 3.93 million. Correlated structural discrepancy in charge observations, physically validated high-Schmidt-number transfer, higher-resolution joint closure quadrature, parameter-targeted and cost-aware design, and abstention policies remain future work.
+The reduced-order charge equation uses a prescribed wall charge, constant electrical conductivity and an eddy-diffusivity approximation. Full turbulent current-curve reproduction and experimental validation are outstanding. Scalar DNS is thermal, not electrical; the reference Prandtl numbers stop at 16, far below the synthetic oil Schmidt number of about 3.93 million. Correlated structural discrepancy in charge observations, physically validated high-Schmidt-number transfer, higher-resolution joint closure quadrature, converged parameter-targeted and cost-aware design, and abstention policies remain future work.
 
 Finite-grid inference is used; no NUTS or HMC implementation is claimed. Numerical refinement of selected design histories is not a full adaptive-policy convergence guarantee. Negative results, including the absence of general adaptive superiority and undercoverage under model misspecification, are retained.
 
