@@ -1,0 +1,13 @@
+{
+  "records": 720,
+  "summaries": 12,
+  "truths": 180,
+  "hashes": {
+    "protocol.json": "a2bf257555110696f0a1d21e377d0aaf52ec86a5e6e1e2e11e5c8ad824ea314b",
+    "records.json": "00a866eee068b05bdcc61b6b9a2ed61489c62139ad0bd98c1845f23588368374",
+    "summary.json": "ee42279677906fe12041ac290a19981c92a9daaf0f7470d0a19fcb595631d95f"
+  },
+  "forward_table_sha256": "2cb8bd90f80f6fa517caf78299ac667b72e45553cbf8c5e9b6ca11d529d84568",
+  "status": "passed",
+  "limitation": "PIT and observations absent from original records; no full posterior replay"
+}
