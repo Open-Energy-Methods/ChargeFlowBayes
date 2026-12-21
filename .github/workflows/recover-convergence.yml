@@ -1,0 +1,49 @@
+name: Diagnose convergence evidence
+on:
+  push:
+    branches: [research/v05-trust-audit]
+    paths: [.github/workflows/recover-convergence.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p recovered
+          for i in $(seq 0 12); do
+            gh run download 50888908136 --name convergence-$i --dir recovered
+          done
+      - name: Compare original truth records
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib
+          p=pathlib.Path("recovered")
+          base=json.loads((p/"1.json").read_text())
+          report=[]
+          for i in range(13):
+              f=p/f"{i}.json"
+              a=json.loads(f.read_text())
+              diffs=[]
+              for x,y in zip(a["truths"],base["truths"],strict=True):
+                  if x!=y:
+                      diffs.append(dict(case=x["case"],truth_equal=x["truth"]==y["truth"],
+                          max_observation_absolute_difference=max(abs(u-v) for u,v in zip(x["observations"],y["observations"],strict=True)),
+                          max_observation_relative_difference=max(abs(u-v)/max(abs(v),1e-30) for u,v in zip(x["observations"],y["observations"],strict=True))))
+              report.append(dict(index=i,sha256=hashlib.sha256(f.read_bytes()).hexdigest(),
+                  source_match=a["source_sha256"]==base["source_sha256"],
+                  table_match=a["table_sha256"]==base["table_sha256"],
+                  seed_match=a["seed"]==base["seed"],differences=diffs))
+          (p/"diagnosis.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-convergence-diagnosis
+          path: recovered/
+          if-no-files-found: error
