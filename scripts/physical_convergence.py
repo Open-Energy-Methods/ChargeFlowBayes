@@ -30,19 +30,19 @@ def reference(fluid,R,U,n):
     ref=RadialReference(r,velocity,diffusivity,fluid.tau)
     attempts=[]
     solutions={}
-    for method in ("BDF","Radau"):
+    for method in ("BDF","Radau","spectral"):
         try:
             c=ref.march(LENGTHS,method=method)
-            if not np.isfinite(c).all():
-                raise RuntimeError("nonfinite reference profile")
+            if not np.isfinite(c).all() or c.min() < -1e-7 or c.max() > 1+1e-7:
+                raise RuntimeError("nonfinite or unbounded reference profile")
             solutions[method]=[ref.current(a) for a in c]
             attempts.append(dict(method=method,success=True))
         except (RuntimeError,FloatingPointError,np.linalg.LinAlgError) as exc:
             attempts.append(dict(method=method,success=False,error=str(exc)))
     if not solutions:
         raise RuntimeError(json.dumps(attempts))
-    method="BDF" if "BDF" in solutions else "Radau"
-    cross_error=relative(solutions["BDF"],solutions["Radau"]) if len(solutions)==2 else None
+    method=next(m for m in ("BDF","Radau","spectral") if m in solutions)
+    cross_error=max(relative(a,b) for i,a in enumerate(solutions.values()) for j,b in enumerate(solutions.values()) if i!=j) if len(solutions)>1 else None
     steady=ref.steady()
     return dict(current=solutions[method],method=method,attempts=attempts,
                 integrator_currents=solutions,integrator_relative_error=cross_error,
