@@ -1,0 +1,19 @@
+# Research qualification programme
+Status: proposed protocol, not completed validation. Supersedes milestone scope in V05_ROADMAP, not historical evidence.
+## Model audit
+transport.py solves a steady mean-flow, axisymmetric radial advection-diffusion-relaxation equation with prescribed wall charge, zero inlet charge, symmetry at the axis and no axial diffusion. It uses wall-clustered finite volumes and first-order implicit axial marching. joint_inverse.py uses a finite mixture, spline forward interpolation and midpoint grids for two physical log parameters. The thermal-to-electrical closure transfer is a hypothesis, not a calibrated oil prior. The selective study estimates conditional risk, not universal accuracy.
+## Questions and gates
+Q1: Are current, profile, wall flux and relaxation numerically converged? Separate radial spacing, near-wall spacing, axial step, interpolation and quadrature errors; compare with analytic constant-diffusivity reaction solution and independently assembled sparse method-of-lines integration. Require observed refinement trends and declared tolerances before inference. Proposed targets: 0.5% current error, 1% wall flux, 0.05 decade posterior mean and interval endpoint changes, PIT shift 0.02. Report failure rather than adjust post hoc.
+Q2: Can diffusivity and wall charging be distinguished from closure uncertainty? Compute sensitivities in log coordinates, singular values, posterior dependence, prior sensitivity and SBC rank histograms. Compare grid mixture with independent sampler for matched likelihoods; test misspecification separately from SBC.
+Q3: Does adaptive acquisition improve terminal decision risk per cost? Compare random, optimized fixed, greedy targeted information and sequential policy at equal budgets; account for reserved measurements, stopping and abstentions. Freeze policies on development cases. Use paired truth-level bootstrap and report risk-coverage at matched acceptance.
+Q4: Is the physical model externally defensible? Reconcile geometry, temperature, conductivity, permittivity, viscosity, wall material, measured current type and uncertainty. Fit only designated calibration experiments; hold out whole conditions or independent campaigns. Do not equate thermal scalar data with electric current validation.
+## Source acquisition register
+Existing LITERATURE_AUDIT.md contains prior full-text equation audits. New entries below are metadata/abstract leads only.
+- https://www.sciencedirect.com/science/article/pii/S0304388609000874 — 2009 experimental space charge determination in a rectangular pressboard channel. Geometry mismatch: cannot directly use circular pipe model.
+- https://www.sciencedirect.com/science/article/pii/0304388685900233 — 1985 pressboard pipe experiments, conductivity/temperature dependence. Obtain full text, figures, uncertainty and reuse rights.
+- https://dspace.mit.edu/entities/publication/b3d459af-48f9-4a34-b89c-c00ba386cb9c — Huan and Marzouk, simulation-based optimal Bayesian experimental design.
+- https://dspace.mit.edu/entities/publication/4167bf5a-d217-4ad8-9d2e-e81a405a68e2 — design with model error.
+- https://dspace.mit.edu/entities/publication/77b47218-6e8a-442d-81cc-73a1b7eadf38 — sequential design.
+No new physical data acquired. For every dataset record source, licence, units, experimental geometry, extraction method, uncertainty, hash and split. If inaccessible, report external gate unresolved.
+## Release scope
+v0.4 audited baseline; v0.5 joint numerical qualification and independent benchmarks; v0.6 discrepancy; v0.7 full sequential acquisition. Do not tag from CI success alone. Preserve raw results, environment, seed, source commit, failed cases and independent audit. One-factor convergence currently running is diagnostic only; its 64-member bank overlaps some truth curves, so it is not an independent transfer test.
