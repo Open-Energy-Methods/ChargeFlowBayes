@@ -24,7 +24,7 @@ CONFIGS=((8,5,240,13,121,61),(16,5,240,13,121,61),
 BASE=CONFIGS[1]
 
 
-def run(index,output):
+def run(index,output,truth_path):
     config=CONFIGS[index]
     nc,nb,n,ng,nr,nd=config
     source=ROOT/"results/high_schmidt/study.json"
@@ -35,16 +35,14 @@ def run(index,output):
     draws=np.array(high["reference_draws"][:64])
     if len(draws)!=64 or not np.array_equal(draws[:len(old)],old):
         raise ValueError("archived bank inconsistent")
-    rng=np.random.default_rng(SEED)
-    truths=[]
-    for i in range(12):
-        rho=float(rng.uniform(*j.LOG_RHO_W))
-        d=float(rng.uniform(oldD[0],oldD[-1]))
-        b=float(rng.normal(-.1,.1))
-        g=draws[48+i] if i<8 else mu
-        current=10**rho*np.exp(j.forward(q,g,b,d,i>=8,n=960,steps=960))
-        y=current+np.hypot(1e-12,.05*current)*rng.standard_normal(len(current))
-        truths.append(dict(case=i,truth=[rho,d],observations=y.tolist()))
+    if truth_path is None:
+        raise ValueError("frozen truth file required")
+    lock=json.loads(Path(truth_path).read_text())
+    if lock["seed"]!=SEED or lock["source_sha256"]!=hashlib.sha256(source.read_bytes()).hexdigest() or lock["table_sha256"]!=hashlib.sha256(archived.read_bytes()).hexdigest():
+        raise ValueError("truth provenance mismatch")
+    truths=lock["truths"]
+    if [t["case"] for t in truths]!=list(range(12)):
+        raise ValueError("invalid frozen truth cases")
     logD=np.linspace(oldD[0],oldD[-1],ng)
     nodes,w=roots_hermitenorm(nb);w=w/w.sum();beta=-.1+.1*nodes
     bank=np.empty((nc,nb,ng,len(j.SITES)))
@@ -65,10 +63,35 @@ def run(index,output):
         rows.append(dict(case=t["case"],mean=s["mean"],width=s["width90"],
                          bounds=s["bounds90"],pit=pit,accepted=screen_diffusivity(s["width90"][1],pit).accepted))
     result=dict(config=list(config),seed=SEED,truths=truths,rows=rows,
+                truth_sha256=hashlib.sha256(Path(truth_path).read_bytes()).hexdigest(),
                 source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                 table_sha256=hashlib.sha256(archived.read_bytes()).hexdigest())
     output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,allow_nan=False)+"\n")
+
+
+def freeze(output):
+    source=ROOT/"results/high_schmidt/study.json"
+    archived=ROOT/"results/joint_inverse/forward.npz"
+    with np.load(archived,allow_pickle=False) as a:
+        q,mu,oldD=[a[k] for k in ("q","mu","logD")]
+    high=json.loads(source.read_text())
+    draws=np.array(high["reference_draws"][:64])
+    rng=np.random.default_rng(SEED)
+    truths=[]
+    for i in range(12):
+        rho=float(rng.uniform(*j.LOG_RHO_W))
+        d=float(rng.uniform(oldD[0],oldD[-1]))
+        b=float(rng.normal(-.1,.1))
+        g=draws[48+i] if i<8 else mu
+        current=10**rho*np.exp(j.forward(q,g,b,d,i>=8,n=960,steps=960))
+        y=current+np.hypot(1e-12,.05*current)*rng.standard_normal(len(current))
+        truths.append(dict(case=i,truth=[rho,d],observations=y.tolist()))
+    out=dict(seed=SEED,truths=truths,source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+             table_sha256=hashlib.sha256(archived.read_bytes()).hexdigest())
+    output=Path(output)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(json.dumps(out,allow_nan=False)+"\n")
 
 
 def aggregate(folder,output):
@@ -76,7 +99,7 @@ def aggregate(folder,output):
     base=data[1]
     result=[]
     for config,a in zip(CONFIGS,data,strict=True):
-        if a["config"]!=list(config) or a["truths"]!=base["truths"] or any(a[k]!=base[k] for k in ("seed","source_sha256","table_sha256")):
+        if a["config"]!=list(config) or a["truths"]!=base["truths"] or any(a[k]!=base[k] for k in ("seed","source_sha256","table_sha256","truth_sha256")):
             raise ValueError("unmatched experiment")
         if [r["case"] for r in a["rows"]]!=list(range(12)):
             raise ValueError("incomplete case records")
@@ -94,7 +117,10 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--index",type=int)
     p.add_argument("--folder")
+    p.add_argument("--truth")
+    p.add_argument("--freeze",action="store_true")
     p.add_argument("--output",required=True)
     a=p.parse_args()
-    if a.folder: aggregate(a.folder,a.output)
-    else: run(a.index,a.output)
+    if a.freeze: freeze(a.output)
+    elif a.folder: aggregate(a.folder,a.output)
+    else: run(a.index,a.output,a.truth)
