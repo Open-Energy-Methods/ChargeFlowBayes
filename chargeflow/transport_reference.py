@@ -52,7 +52,7 @@ class RadialReference:
         return np.r_[spsolve(self.L,-self.b),1.]
 
     def march(self,lengths,method='BDF'):
-        """Stiff sparse BDF with analytic Jacobian; independent axial integrator."""
+        """Independent BDF, Radau or symmetric modal axial integration."""
         from scipy.integrate import solve_ivp
         lengths=np.asarray(lengths,float)
         if lengths.ndim!=1 or len(lengths)==0 or lengths[0]<=0 or np.any(np.diff(lengths)<=0):
@@ -66,7 +66,7 @@ class RadialReference:
             K=self.K[:-1,:-1]
             diagonal=K.diagonal()/self.mass
             off=K.diagonal(1)/(root[:-1]*root[1:])
-            lam,V=eigh_tridiagonal(diagonal,off,lapack_driver="stebz")
+            lam,V=eigh_tridiagonal(diagonal,off,lapack_driver="stemr")
             if lam[0]<=0:
                 raise RuntimeError("nonpositive generalized eigenvalue; spectral reference not qualified")
             steady=self.steady()[:-1]
