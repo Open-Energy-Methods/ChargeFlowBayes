@@ -55,7 +55,7 @@ def continuum(D):
     k=np.arange(1,2000,2)*np.pi
     decay=D*(k/H)**2+1/TAU
     coeff=4*D*k/H**2/decay
-    return H*((-np.expm1(-TIMES[:,None]*decay))*coeff*(48/k**3)).sum(axis=1)
+    return H*((-np.expm1(-TIMES[:,None]*decay))*coeff*(24/k**3)).sum(axis=1)
 
 
 def run(n,ng,cases,seed):
