@@ -74,7 +74,8 @@ def run(n,ng,cases,seed):
         # Known synthetic instrument scales, fixed across arms.
         si=np.hypot(1e-12,.05*i);su=np.full(3,.01)
         yi=i+si*rng.normal(size=4);yu=u+su*rng.normal(size=3)
-        li=-.5*np.sum(((pred_i-yi)/si)**2,axis=-1)
+        pred_sigma=np.hypot(1e-12,.05*pred_i)
+        li=np.sum(-.5*((pred_i-yi)/pred_sigma)**2-np.log(pred_sigma),axis=-1)
         lu=-.5*np.sum(((pred_u-yu)/su)**2,axis=-1)
         # Trapezoidal quadrature of continuous uniform log prior.
         weights=np.ones(ng);weights[[0,-1]]=.5
@@ -88,7 +89,8 @@ def run(n,ng,cases,seed):
             for j,g in enumerate(grid):
                 axes=tuple(k for k in range(3) if k!=j)
                 marginal=p.reshape((ng,)*3).sum(axis=axes)
-                bounds.append(np.interp([.05,.95],np.cumsum(marginal),g).tolist())
+                cdf=np.cumsum(marginal)-.5*marginal
+                bounds.append(np.interp([.05,.95],np.r_[0.,cdf,1.],np.r_[g[0],g,g[-1]]).tolist())
             rows.append(dict(case=case,arm=arm,truth=truth.tolist(),mean=mean.tolist(),covariance=cov.tolist(),bounds90=bounds,observed_current=yi.tolist(),observed_velocity=yu.tolist(),current_sigma=si.tolist(),velocity_sigma=su.tolist()))
     summary={}
     for arm in ARMS:
