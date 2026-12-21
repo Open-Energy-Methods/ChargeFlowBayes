@@ -43,6 +43,7 @@ class RadialReference:
                         grad[None,:,None]*grad[None,None,:])+self.M/tau
         # Row-summed advective mass: independent mass-lumped P1 formulation.
         mass=np.asarray(self.A.sum(axis=1)).ravel()[:-1]
+        self.mass=mass
         self.L=-diags(1/mass)@self.K[:-1,:-1]
         self.b=-self.K[:-1,-1].toarray().ravel()/mass
 
@@ -56,6 +57,22 @@ class RadialReference:
         lengths=np.asarray(lengths,float)
         if lengths.ndim!=1 or len(lengths)==0 or lengths[0]<=0 or np.any(np.diff(lengths)<=0):
             raise ValueError("strictly increasing positive lengths required")
+        if method=="spectral":
+            # Symmetric generalized eigenproblem K v = lambda M v.
+            # Tridiagonal spectral reference; avoid stiff affine time stepping
+            # and cancellation in L*c+b near the wall.
+            from scipy.linalg import eigh_tridiagonal
+            root=np.sqrt(self.mass)
+            K=self.K[:-1,:-1]
+            diagonal=K.diagonal()/self.mass
+            off=K.diagonal(1)/(root[:-1]*root[1:])
+            lam,V=eigh_tridiagonal(diagonal,off,lapack_driver="stebz")
+            if lam[0]<=0:
+                raise RuntimeError("nonpositive generalized eigenvalue; spectral reference not qualified")
+            steady=self.steady()[:-1]
+            a=V.T@(root*steady)
+            profiles=((-np.expm1(-lengths[:,None]*lam))*a)@V.T/root
+            return np.column_stack((profiles,np.ones(len(lengths))))
         sol=solve_ivp(lambda x,y:self.L@y+self.b,(0,lengths[-1]),
                       np.zeros(len(self.b)),t_eval=lengths,method=method,
                       jac=self.L,rtol=1e-9,atol=1e-11)
