@@ -50,14 +50,14 @@ class RadialReference:
         from scipy.sparse.linalg import spsolve
         return np.r_[spsolve(self.L,-self.b),1.]
 
-    def march(self,lengths):
+    def march(self,lengths,method='BDF'):
         """Stiff sparse BDF with analytic Jacobian; independent axial integrator."""
         from scipy.integrate import solve_ivp
         lengths=np.asarray(lengths,float)
         if lengths.ndim!=1 or len(lengths)==0 or lengths[0]<=0 or np.any(np.diff(lengths)<=0):
             raise ValueError("strictly increasing positive lengths required")
         sol=solve_ivp(lambda x,y:self.L@y+self.b,(0,lengths[-1]),
-                      np.zeros(len(self.b)),t_eval=lengths,method="BDF",
+                      np.zeros(len(self.b)),t_eval=lengths,method=method,
                       jac=self.L,rtol=1e-9,atol=1e-11)
         if not sol.success: raise RuntimeError(sol.message)
         return np.column_stack((sol.y.T,np.ones(len(lengths))))
