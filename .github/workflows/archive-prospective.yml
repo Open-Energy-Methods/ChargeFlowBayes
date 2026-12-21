@@ -1,0 +1,37 @@
+name: Archive prospective evidence
+on:
+  push:
+    branches: [research/v05-trust-audit]
+    paths:
+      - .github/workflows/archive-prospective.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    if: github.repository == 'Open-Energy-Methods/ChargeFlowBayes' && github.ref == 'refs/heads/research/v05-trust-audit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover original evidence
+        run: |
+          set -euo pipefail
+          mkdir -p results/prospective_archive
+          gh run download 50886264173 --name prospective-selective-results --dir results/prospective_archive
+          python scripts/audit_prospective_selective.py results/prospective_archive --table results/joint_inverse/forward.npz > results/prospective_archive/audit.json
+      - name: Preserve audited evidence
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f results/prospective_archive/{protocol,records,summary,audit}.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive hash-verified prospective inference evidence from run 50886264173"
+          git push origin HEAD:refs/heads/research/v05-trust-audit

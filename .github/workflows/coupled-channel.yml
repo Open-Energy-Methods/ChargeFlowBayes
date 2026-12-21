@@ -1,0 +1,39 @@
+name: Coupled fluid charge qualification
+on:
+  push:
+    branches: [research/v05-trust-audit]
+    paths:
+      - .github/workflows/coupled-channel.yml
+      - scripts/coupled_channel_study.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coupled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Open-Energy-Methods/FlowAssimilate
+          ref: 7948fdd313ec831bd7cb0cc1c0e11b0334c590a6
+          path: dependencies/FlowAssimilate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements-reproduction.txt
+      - run: python -m pip install --no-deps -e dependencies/FlowAssimilate
+      - run: python -m pytest -q tests/test_channel.py dependencies/FlowAssimilate/tests/test_channel_flow.py
+      - run: python scripts/coupled_channel_study.py --n 128 --grid 41 --output results/coupled_channel/base.json
+      - run: python scripts/coupled_channel_study.py --n 256 --grid 41 --output results/coupled_channel/mesh.json
+      - run: python scripts/coupled_channel_study.py --n 256 --grid 81 --output results/coupled_channel/refined.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coupled-channel-evidence
+          path: results/coupled_channel/
+          if-no-files-found: warn

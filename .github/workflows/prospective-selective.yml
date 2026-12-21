@@ -1,0 +1,33 @@
+name: Prospective selective inference
+on:
+  push:
+    branches: [research/v05-trust-audit]
+    paths:
+      - .github/workflows/prospective-selective.yml
+      - scripts/prospective_selective.py
+      - chargeflow/selective.py
+      - tests/test_selective.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-reproduction.txt
+      - run: python -m pytest -q
+      - run: python scripts/prospective_selective.py --table results/joint_inverse/forward.npz --output results/prospective_selective
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prospective-selective-results
+          path: results/prospective_selective/
+          if-no-files-found: warn

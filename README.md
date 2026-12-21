@@ -136,6 +136,10 @@ The release audit checks 3,360 strategy records across 600 paired truth cases, i
 
 Key implementation modules: chargeflow/transport.py, chargeflow/bayes.py, chargeflow/model_average.py, chargeflow/binned_design.py, chargeflow/discrepancy.py, chargeflow/scalar_closure.py.
 
+## Selective reporting pilot
+
+[Trust audit](docs/TRUST_AUDIT.md): retrospective reporting rules applied to 720 archived inverse evaluations. The width-plus-PIT rule reports only 18–21 of 60 cases per joint-model scenario; conditional accuracy improves at the cost of substantial abstention. The PIT uses an additional reserved current measurement. No calibrated decision rule is claimed. [Road to v0.5.0](docs/V05_ROADMAP.md).
+
 ## Limitations and future work
 
 The reduced-order charge equation uses a prescribed wall charge, constant electrical conductivity and an eddy-diffusivity approximation. Full turbulent current-curve reproduction and experimental validation are outstanding. Scalar DNS is thermal, not electrical; the reference Prandtl numbers stop at 16, far below the synthetic oil Schmidt number of about 3.93 million. Correlated structural discrepancy in charge observations, physically validated high-Schmidt-number transfer, higher-resolution joint closure quadrature, converged parameter-targeted and cost-aware design, and abstention policies remain future work.
